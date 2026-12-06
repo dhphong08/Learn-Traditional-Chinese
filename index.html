@@ -127,7 +127,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--jade-soft);border-radius:12px;padding:4px;gap:4px}
 .seg button{border:0;background:transparent;border-radius:9px;padding:9px 4px;font-weight:600;color:var(--jade);cursor:pointer}
 .seg button.on{background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.08);color:var(--ink)}
-.actions{position:sticky;bottom:-32px;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 0 16px;background:linear-gradient(transparent,var(--bg) 30%)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .actions .btn{padding:10px 8px;font-size:.9rem}
 
 .list{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
@@ -326,6 +326,79 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .cmp .han{font-size:1.3rem}
 mark{background:var(--bad-soft);color:var(--bad);border-radius:3px;padding:0 1px;text-decoration:underline}
 .msg.wide{max-width:100%}
+.actions .btn.primary{grid-column:1/-1}
+ruby{ruby-position:over}
+rt{font-family:var(--body);font-size:.42em;font-weight:500;letter-spacing:0;color:var(--muted)}
+.nocolor rt{color:var(--muted)}
+.rb{line-height:2.1}
+.big2{font-size:1.7rem}
+.trans-src{display:flex;align-items:flex-end;justify-content:center;gap:6px;flex-wrap:wrap;text-align:center;padding-top:4px}
+.seg-w{font:inherit;color:inherit;background:none;border:0;padding:0 1px;margin:0 1px;border-bottom:2px dotted var(--line);cursor:pointer;border-radius:4px}
+.seg-w:hover{background:var(--jade-soft);border-bottom-color:var(--jade)}
+.seg-hint{min-height:44px;text-align:center;font-size:.92rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.seg-hint .han{font-size:1.15rem}
+.seg-hint .hv{text-align:center;max-width:none;display:inline}
+.tile-w.vi{font-family:var(--body);font-size:1rem;padding:8px 12px}
+.vi-line{min-height:56px}
+.nudge{display:flex;flex-direction:column;gap:2px;border-color:var(--seal);background:var(--seal-soft)}
+.nudge b{color:var(--seal)}
+.today{display:flex;flex-direction:column;gap:8px;border-color:var(--jade)}
+.today-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.today-h b{font-size:1.05rem}
+.goalline{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.88rem;color:var(--muted)}
+.goalline b{color:var(--ink)}
+.pace{margin:0;background:var(--jade-soft);border-radius:10px;padding:8px 10px}
+.tstep{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;text-align:left;cursor:pointer;width:100%}
+.tstep:hover:not(:disabled){border-color:var(--jade)}
+.tstep:disabled{cursor:default}
+.tstep.done{opacity:.6}
+.tcheck{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--jade);color:var(--jade);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.tstep.done .tcheck{background:var(--jade);color:var(--card)}
+.ttxt{flex:1;display:flex;flex-direction:column;min-width:0}
+.ttxt small{color:var(--muted);font-size:.8rem}
+.tmin{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.qa{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font-size:.85rem}
+.qa b{font-size:1.3rem;color:var(--seal);line-height:1.2}
+.goalopts{display:flex;flex-direction:column;gap:8px}
+.gopt{border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;text-align:left;cursor:pointer;display:flex;flex-direction:column}
+.gopt small{color:var(--muted)}
+.gopt.on{border-color:var(--jade);background:var(--jade-soft)}
+.seg.three{grid-template-columns:1fr 1fr 1fr}
+.seg.three button{font-size:.85rem}
+.draft{display:flex;flex-direction:column;gap:8px}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dgrid label{display:flex;flex-direction:column;font-size:.75rem;color:var(--muted);gap:2px}
+.dgrid .inp{margin:0;padding:8px 10px}
+.dgrid .inp.han{font-size:1.2rem}
+.keep{display:flex;align-items:center;gap:8px;font-weight:600}
+.keep input{width:20px;height:20px;accent-color:var(--jade)}
+.ex{background:var(--bg);border-radius:10px;padding:8px 10px;display:flex;flex-wrap:wrap;align-items:center;gap:0 6px}
+.ex>div{flex-basis:100%;font-size:.88rem}
+.ex .han{font-size:1.15rem}
+.hvok{color:var(--jade)}
+.pw{display:flex;align-items:center;gap:10px;padding:10px 8px 10px 14px;border-top:1px solid var(--line)}
+.pw:first-child{border-top:0}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:.85rem}
+.hv.l{text-align:left}
+.phprev{width:100%;max-height:320px;object-fit:contain;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.prtarget{display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center}
+.pitch{width:100%;height:auto;display:block}
+.pgrid{stroke:var(--line);stroke-width:1}
+.plab{fill:var(--muted);font-size:8px;font-family:var(--body)}
+.ptpl{fill:none;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;opacity:.45;stroke-dasharray:2 9}
+.ptpl.t1{stroke:var(--t1)}.ptpl.t2{stroke:var(--t2)}.ptpl.t3{stroke:var(--t3)}.ptpl.t4{stroke:var(--t4)}.ptpl.t5{stroke:var(--t5)}
+.pusr{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.pbad{fill:var(--bad-soft)}
+.pchar{font-family:var(--han);font-size:15px;fill:var(--ink)}
+.ppy{font-family:var(--body);font-size:9px;fill:currentColor}
+.prlist{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.pritem{display:grid;grid-template-columns:2rem 7.5rem 1fr;gap:8px;align-items:baseline;font-size:.88rem;padding:6px 8px;border-radius:8px;background:var(--bg)}
+.pritem .han{font-size:1.3rem}
+.pritem.bad{background:var(--bad-soft)}
+.okc{color:var(--ok)} .badc{color:var(--bad)}
+.btn.rec{background:var(--bad);border-color:var(--bad);color:#fff}
+.recog{display:flex;flex-direction:column;gap:4px}
 @media (prefers-reduced-motion: reduce){*{transition:none !important}}
 </style>
 </head>
@@ -1074,6 +1147,281 @@ const SURVIVAL = [
 救命！|jiù mìng!|Cứu với!`}
 ];
 
+// ===== TỪ VÀ CÂU BỔ SUNG CHO TỪNG BÀI =====
+const EXTRA_W = {
+u1:`晚安|wǎn ān|vãn an|chúc ngủ ngon
+早|zǎo|tảo|chào buổi sáng; sớm
+很|hěn|ngận|rất
+也|yě|dã|cũng
+呢|ne|ni|(trợ từ: …thì sao?)
+不好意思|bù hǎo yì si|bất hảo ý tư|ngại quá, xin lỗi
+歡迎|huān yíng|hoan nghênh|chào mừng
+好久不見|hǎo jiǔ bú jiàn|hảo cửu bất kiến|lâu rồi không gặp`,
+u2:`國|guó|quốc|nước, quốc gia
+朋友|péng yǒu|bằng hữu|bạn bè
+認識|rèn shì|nhận thức|quen biết
+做|zuò|tố|làm
+他們|tā men|tha môn|họ
+大家|dà jiā|đại gia|mọi người
+英文|yīng wén|anh văn|tiếng Anh
+住|zhù|trú|sống, ở
+來自|lái zì|lai tự|đến từ`,
+u3:`零|líng|linh|số không
+號碼|hào mǎ|hiệu mã|số (điện thoại, phòng…)
+第|dì|đệ|thứ (số thứ tự)
+次|cì|thứ|lần
+些|xiē|ta|một vài, một số
+每|měi|mỗi|mỗi
+多|duō|đa|nhiều
+少|shǎo|thiểu|ít`,
+u4:`爺爺|yé ye|gia gia|ông nội
+奶奶|nǎi nai|nãi nãi|bà nội
+兒子|ér zi|nhi tử|con trai
+女兒|nǚ ér|nữ nhi|con gái
+孩子|hái zi|hài tử|con, đứa trẻ
+先生|xiān shēng|tiên sinh|chồng; ông, ngài
+太太|tài tai|thái thái|vợ; bà
+結婚|jié hūn|kết hôn|kết hôn
+兄弟姐妹|xiōng dì jiě mèi|huynh đệ thư muội|anh chị em`,
+u5:`小時|xiǎo shí|tiểu thời|tiếng (đồng hồ)
+時候|shí hòu|thời hậu|lúc, khi
+什麼時候|shén me shí hòu|thập ma thời hậu|khi nào
+下午|xià wǔ|hạ ngọ|buổi chiều
+中午|zhōng wǔ|trung ngọ|buổi trưa
+下個星期|xià ge xīng qí|hạ cá tinh kỳ|tuần sau
+生日|shēng rì|sinh nhật|sinh nhật
+天|tiān|thiên|ngày; trời`,
+u6:`便當|biàn dāng|tiện đương|cơm hộp
+雞排|jī pái|kê bài|gà rán miếng
+早餐|zǎo cān|tảo xan|bữa sáng
+午餐|wǔ cān|ngọ xan|bữa trưa
+晚餐|wǎn cān|vãn xan|bữa tối
+碗|wǎn|oản|bát (lượng từ)
+渴|kě|khát|khát
+飽|bǎo|bão|no
+點菜|diǎn cài|điểm thái|gọi món
+素食|sù shí|tố thực|đồ chay`,
+u7:`超市|chāo shì|siêu thị|siêu thị
+便利商店|biàn lì shāng diàn|tiện lợi thương điếm|cửa hàng tiện lợi
+衣服|yī fú|y phục|quần áo
+件|jiàn|kiện|cái, chiếc (lượng từ cho áo)
+試|shì|thí|thử
+大|dà|đại|to, lớn
+小|xiǎo|tiểu|nhỏ
+找|zhǎo|trảo|tìm; trả lại tiền thừa
+發票|fā piào|phát phiếu|hóa đơn
+袋子|dài zi|đại tử|cái túi`,
+u8:`計程車|jì chéng chē|kế trình xa|taxi
+飛機|fēi jī|phi cơ|máy bay
+開車|kāi chē|khai xa|lái xe
+換|huàn|hoán|đổi
+到|dào|đáo|đến
+離|lí|ly|cách (khoảng cách)
+出口|chū kǒu|xuất khẩu|lối ra
+車票|chē piào|xa phiếu|vé xe
+多久|duō jiǔ|đa cửu|bao lâu`,
+u9:`教室|jiào shì|giáo thất|phòng học
+課|kè|khóa|bài học, môn học
+問|wèn|vấn|hỏi
+回答|huí dá|hồi đáp|trả lời
+寫|xiě|tả|viết
+讀|dú|độc|đọc, học
+練習|liàn xí|luyện tập|luyện tập
+難|nán|nan|khó
+容易|róng yì|dung dị|dễ`,
+u10:`客廳|kè tīng|khách sảnh|phòng khách
+廚房|chú fáng|trù phòng|nhà bếp
+窗戶|chuāng hù|song hộ|cửa sổ
+門|mén|môn|cửa
+燈|dēng|đăng|đèn
+押金|yā jīn|áp kim|tiền cọc
+水電費|shuǐ diàn fèi|thủy điện phí|tiền điện nước
+洗衣機|xǐ yī jī|tẩy y cơ|máy giặt
+打掃|dǎ sǎo|đả tảo|dọn dẹp
+乾淨|gān jìng|can tịnh|sạch sẽ`,
+u11:`跳舞|tiào wǔ|khiêu vũ|nhảy múa
+畫畫|huà huà|họa họa|vẽ tranh
+籃球|lán qiú|lam cầu|bóng rổ
+足球|zú qiú|túc cầu|bóng đá
+常常|cháng cháng|thường thường|thường xuyên
+有時候|yǒu shí hòu|hữu thời hậu|đôi khi
+興趣|xìng qù|hứng thú|sở thích
+遊戲|yóu xì|du hí|trò chơi, game
+有空|yǒu kòng|hữu không|rảnh`,
+u12:`春天|chūn tiān|xuân thiên|mùa xuân
+秋天|qiū tiān|thu thiên|mùa thu
+溫度|wēn dù|ôn độ|nhiệt độ
+濕|shī|thấp|ẩm ướt
+陰天|yīn tiān|âm thiên|trời âm u
+雲|yún|vân|mây
+太陽|tài yáng|thái dương|mặt trời
+涼快|liáng kuài|lương khoái|mát mẻ
+預報|yù bào|dự báo|dự báo`,
+u13:`喉嚨|hóu lóng|hầu lung|họng
+痛|tòng|thống|đau
+眼睛|yǎn jīng|nhãn tình|mắt
+牙齒|yá chǐ|nha xỉ|răng
+過敏|guò mǐn|quá mẫn|dị ứng
+休息|xiū xí|hưu tức|nghỉ ngơi
+身體|shēn tǐ|thân thể|cơ thể, sức khỏe
+受傷|shòu shāng|thụ thương|bị thương
+拉肚子|lā dù zi|lạp đỗ tử|tiêu chảy
+藥局|yào jú|dược cục|hiệu thuốc`,
+u14:`上網|shàng wǎng|thượng võng|lên mạng
+螢幕|yíng mù|huỳnh mạc|màn hình
+回|huí|hồi|trả lời (tin nhắn); về
+貼圖|tiē tú|thiếp đồ|sticker
+網站|wǎng zhàn|võng trạm|trang web
+登入|dēng rù|đăng nhập|đăng nhập
+安裝|ān zhuāng|an trang|cài đặt
+訊號|xùn hào|tấn hiệu|sóng, tín hiệu`,
+u15:`上面|shàng miàn|thượng diện|phía trên
+下面|xià miàn|hạ diện|phía dưới
+中間|zhōng jiān|trung gian|ở giữa
+附近|fù jìn|phụ cận|gần đây, lân cận
+東|dōng|đông|phía đông
+西|xī|tây|phía tây
+南|nán|nam|phía nam
+北|běi|bắc|phía bắc
+地址|dì zhǐ|địa chỉ|địa chỉ
+過|guò|quá|qua, đi qua`,
+u16:`餐廳|cān tīng|xan sảnh|nhà hàng
+服務生|fú wù shēng|phục vụ sinh|nhân viên phục vụ
+排班|pái bān|bài ban|xếp ca
+上班|shàng bān|thượng ban|đi làm
+下班|xià bān|hạ ban|tan làm
+辭職|cí zhí|từ chức|nghỉ việc
+能力|néng lì|năng lực|năng lực
+機會|jī huì|cơ hội|cơ hội
+已經|yǐ jīng|dĩ kinh|đã`,
+u17:`快樂|kuài lè|khoái lạc|vui vẻ
+幸福|xìng fú|hạnh phúc|hạnh phúc
+失望|shī wàng|thất vọng|thất vọng
+興奮|xīng fèn|hưng phấn|phấn khích
+寂寞|jí mò|tịch mịch|cô đơn
+後悔|hòu huǐ|hậu hối|hối hận
+感謝|gǎn xiè|cảm tạ|biết ơn, cảm ơn
+心情|xīn qíng|tâm tình|tâm trạng
+哭|kū|khốc|khóc
+笑|xiào|tiếu|cười`,
+u18:`博物館|bó wù guǎn|bác vật quán|bảo tàng
+溫泉|wēn quán|ôn tuyền|suối nước nóng
+島|dǎo|đảo|đảo
+特產|tè chǎn|đặc sản|đặc sản
+導遊|dǎo yóu|đạo du|hướng dẫn viên du lịch
+住宿|zhù sù|trú túc|chỗ ở
+環島|huán dǎo|hoàn đảo|đi vòng quanh đảo
+紀念品|jì niàn pǐn|kỷ niệm phẩm|quà lưu niệm
+排隊|pái duì|bài đội|xếp hàng`,
+u19:`元宵節|yuán xiāo jié|nguyên tiêu tiết|Tết Nguyên tiêu
+燈籠|dēng lóng|đăng lung|đèn lồng
+放鞭炮|fàng biān pào|phóng tiên pháo|đốt pháo
+團圓|tuán yuán|đoàn viên|đoàn tụ
+恭喜發財|gōng xǐ fā cái|cung hỉ phát tài|chúc phát tài (chúc Tết)
+吉利|jí lì|cát lợi|may mắn, tốt lành
+禮物|lǐ wù|lễ vật|quà
+慶祝|qìng zhù|khánh chúc|ăn mừng`,
+u20:`需要|xū yào|nhu yếu|cần
+手續費|shǒu xù fèi|thủ tục phí|phí giao dịch
+餘額|yú é|dư ngạch|số dư
+信用卡|xìn yòng kǎ|tín dụng ca|thẻ tín dụng
+金融卡|jīn róng kǎ|kim dung ca|thẻ ATM (ghi nợ)
+號碼牌|hào mǎ pái|hiệu mã bài|số thứ tự (bốc số)
+窗口|chuāng kǒu|song khẩu|quầy giao dịch
+影印|yǐng yìn|ảnh ấn|photocopy
+延長|yán cháng|diên trường|gia hạn, kéo dài`,
+u21:`媒體|méi tǐ|môi thể|truyền thông
+報導|bào dǎo|báo đạo|đưa tin, bài báo
+物價|wù jià|vật giá|vật giá
+產業|chǎn yè|sản nghiệp|ngành công nghiệp
+民主|mín zhǔ|dân chủ|dân chủ
+老化|lǎo huà|lão hóa|già hóa
+薪資|xīn zī|tân tư|tiền lương
+房價|fáng jià|phòng giá|giá nhà
+趨勢|qū shì|xu thế|xu hướng`,
+u22:`地球|dì qiú|địa cầu|trái đất
+暖化|nuǎn huà|noãn hóa|nóng lên (toàn cầu)
+回收|huí shōu|hồi thu|thu hồi, tái chế
+環保|huán bǎo|hoàn bảo|bảo vệ môi trường
+吸管|xī guǎn|hấp quản|ống hút
+購物袋|gòu wù dài|cấu vật đại|túi mua sắm
+樹|shù|thụ|cây
+再生能源|zài shēng néng yuán|tái sinh năng nguyên|năng lượng tái tạo`,
+u23:`指導教授|zhǐ dǎo jiào shòu|chỉ đạo giáo thụ|giáo sư hướng dẫn
+期中考|qí zhōng kǎo|kỳ trung khảo|thi giữa kỳ
+期末考|qí mò kǎo|kỳ mạt khảo|thi cuối kỳ
+簡報|jiǎn bào|giản báo|slide thuyết trình
+參考|cān kǎo|tham khảo|tham khảo
+引用|yǐn yòng|dẫn dụng|trích dẫn
+截止|jié zhǐ|tiệt chỉ|hạn chót
+成績|chéng jī|thành tích|điểm số, kết quả
+請教|qǐng jiào|thỉnh giáo|xin chỉ giáo, hỏi ý kiến`,
+u24:`一路順風|yí lù shùn fēng|nhất lộ thuận phong|thượng lộ bình an
+萬事如意|wàn shì rú yì|vạn sự như ý|vạn sự như ý
+人山人海|rén shān rén hǎi|nhân sơn nhân hải|biển người, đông nghịt
+一模一樣|yì mú yí yàng|nhất mô nhất dạng|giống hệt nhau
+不知不覺|bù zhī bù jué|bất tri bất giác|lúc nào không hay
+半信半疑|bàn xìn bàn yí|bán tín bán nghi|nửa tin nửa ngờ
+三心二意|sān xīn èr yì|tam tâm nhị ý|không chuyên tâm, lưỡng lự
+七上八下|qī shàng bā xià|thất thượng bát hạ|thấp thỏm, bồn chồn`
+};
+const EXTRA_S = {
+u1:`好久不見！你好嗎？|hǎo jiǔ bú jiàn! nǐ hǎo ma?|Lâu rồi không gặp! Bạn khỏe không?
+我很好，你呢？|wǒ hěn hǎo, nǐ ne?|Tôi khỏe, còn bạn?
+歡迎來台灣！|huān yíng lái tái wān!|Chào mừng đến Đài Loan!`,
+u2:`很高興認識你。|hěn gāo xìng rèn shì nǐ.|Rất vui được quen bạn.
+我來自越南，住在台北。|wǒ lái zì yuè nán, zhù zài tái běi.|Tôi đến từ Việt Nam, sống ở Đài Bắc.
+她是我的朋友。|tā shì wǒ de péng yǒu.|Cô ấy là bạn tôi.`,
+u3:`你的電話號碼是多少？|nǐ de diàn huà hào mǎ shì duō shǎo?|Số điện thoại của bạn là bao nhiêu?
+我是第一次來台灣。|wǒ shì dì yī cì lái tái wān.|Đây là lần đầu tôi đến Đài Loan.`,
+u4:`你有兄弟姐妹嗎？|nǐ yǒu xiōng dì jiě mèi ma?|Bạn có anh chị em không?
+我爸爸和媽媽都在越南。|wǒ bà ba hé mā ma dōu zài yuè nán.|Bố mẹ tôi đều ở Việt Nam.`,
+u5:`你什麼時候有空？|nǐ shén me shí hòu yǒu kòng?|Khi nào bạn rảnh?
+我每天學中文半個小時。|wǒ měi tiān xué zhōng wén bàn ge xiǎo shí.|Mỗi ngày tôi học tiếng Trung nửa tiếng.`,
+u6:`我吃飽了，謝謝。|wǒ chī bǎo le, xiè xie.|Tôi no rồi, cảm ơn.
+我要一碗牛肉麵和一個便當。|wǒ yào yì wǎn niú ròu miàn hé yí ge biàn dāng.|Cho tôi một bát mì bò và một hộp cơm.`,
+u7:`這件衣服可以試穿嗎？|zhè jiàn yī fú kě yǐ shì chuān ma?|Cái áo này mặc thử được không?
+有大一點的嗎？|yǒu dà yì diǎn de ma?|Có cỡ lớn hơn chút không?`,
+u8:`從這裡到火車站要多久？|cóng zhè lǐ dào huǒ chē zhàn yào duō jiǔ?|Từ đây đến ga tàu mất bao lâu?
+請問，一號出口在哪裡？|qǐng wèn, yī hào chū kǒu zài nǎ lǐ?|Xin hỏi, lối ra số 1 ở đâu?`,
+u9:`中文難不難？|zhōng wén nán bù nán?|Tiếng Trung có khó không?
+我可以問一個問題嗎？|wǒ kě yǐ wèn yí ge wèn tí ma?|Tôi hỏi một câu được không?`,
+u10:`押金要付幾個月？|yā jīn yào fù jǐ ge yuè?|Tiền cọc phải trả mấy tháng?
+水電費另外算嗎？|shuǐ diàn fèi lìng wài suàn ma?|Tiền điện nước tính riêng à?`,
+u11:`你的興趣是什麼？|nǐ de xìng qù shì shén me?|Sở thích của bạn là gì?
+有空的時候，我常常打籃球。|yǒu kòng de shí hòu, wǒ cháng cháng dǎ lán qiú.|Lúc rảnh tôi thường chơi bóng rổ.`,
+u12:`台灣的夏天又熱又濕。|tái wān de xià tiān yòu rè yòu shī.|Mùa hè Đài Loan vừa nóng vừa ẩm.
+氣象預報說明天會下雨。|qì xiàng yù bào shuō míng tiān huì xià yǔ.|Dự báo thời tiết nói mai sẽ mưa.`,
+u13:`我喉嚨痛，可能感冒了。|wǒ hóu lóng tòng, kě néng gǎn mào le.|Tôi đau họng, chắc bị cảm rồi.
+多喝水，好好休息。|duō hē shuǐ, hǎo hǎo xiū xí.|Uống nhiều nước, nghỉ ngơi cho tốt.`,
+u14:`這裡沒有訊號。|zhè lǐ méi yǒu xùn hào.|Ở đây không có sóng.
+看到訊息請回我。|kàn dào xùn xí qǐng huí wǒ.|Thấy tin nhắn thì trả lời tôi nhé.`,
+u15:`附近有便利商店嗎？|fù jìn yǒu biàn lì shāng diàn ma?|Gần đây có cửa hàng tiện lợi không?
+過馬路以後往左轉。|guò mǎ lù yǐ hòu wǎng zuǒ zhuǎn.|Qua đường rồi rẽ trái.`,
+u16:`你幾點下班？|nǐ jǐ diǎn xià bān?|Mấy giờ bạn tan làm?
+我在餐廳當服務生。|wǒ zài cān tīng dāng fú wù shēng.|Tôi làm phục vụ ở nhà hàng.`,
+u17:`今天心情不太好。|jīn tiān xīn qíng bú tài hǎo.|Hôm nay tâm trạng không tốt lắm.
+一個人在國外有時候很寂寞。|yí ge rén zài guó wài yǒu shí hòu hěn jí mò.|Một mình ở nước ngoài đôi khi rất cô đơn.`,
+u18:`放假的時候，我想去環島。|fàng jià de shí hòu, wǒ xiǎng qù huán dǎo.|Kỳ nghỉ tôi muốn đi vòng quanh đảo.
+這裡的特產是什麼？|zhè lǐ de tè chǎn shì shén me?|Đặc sản ở đây là gì?`,
+u19:`恭喜發財，紅包拿來！|gōng xǐ fā cái, hóng bāo ná lái!|Cung hỉ phát tài, lì xì đưa đây!
+中秋節是家人團圓的節日。|zhōng qiū jié shì jiā rén tuán yuán de jié rì.|Trung thu là dịp gia đình đoàn tụ.`,
+u20:`請先抽號碼牌。|qǐng xiān chōu hào mǎ pái.|Vui lòng bốc số thứ tự trước.
+我的居留證快到期了，要去延長。|wǒ de jū liú zhèng kuài dào qí le, yào qù yán cháng.|Thẻ cư trú của tôi sắp hết hạn, phải đi gia hạn.`,
+u21:`台灣的人口越來越老化。|tái wān de rén kǒu yuè lái yuè lǎo huà.|Dân số Đài Loan ngày càng già hóa.
+年輕人覺得房價太高了。|nián qīng rén jué de fáng jià tài gāo le.|Người trẻ thấy giá nhà quá cao.`,
+u22:`自己帶購物袋比較環保。|zì jǐ dài gòu wù dài bǐ jiào huán bǎo.|Tự mang túi mua sắm thì bảo vệ môi trường hơn.
+全球暖化讓夏天越來越熱。|quán qiú nuǎn huà ràng xià tiān yuè lái yuè rè.|Trái đất nóng lên khiến mùa hè ngày càng nóng.`,
+u23:`作業的截止日期是下星期五。|zuò yè de jié zhǐ rì qí shì xià xīng qí wǔ.|Hạn nộp bài tập là thứ Sáu tuần sau.
+期末考的成績什麼時候公布？|qí mò kǎo de chéng jī shén me shí hòu gōng bù?|Khi nào công bố điểm thi cuối kỳ?`,
+u24:`祝你一路順風！|zhù nǐ yí lù shùn fēng!|Chúc bạn thượng lộ bình an!
+過年的時候，夜市人山人海。|guò nián de shí hòu, yè shì rén shān rén hǎi.|Dịp Tết chợ đêm đông nghịt người.`
+};
+for (const u of UNITS){
+  if (EXTRA_W[u.id]) u.w += '\n' + EXTRA_W[u.id];
+  if (EXTRA_S[u.id]) u.s += '\n' + EXTRA_S[u.id];
+}
+
 // ===== TIỆN ÍCH =====
 const $ = (s, r=document) => r.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1096,7 +1444,7 @@ const UBY = Object.fromEntries(UNITS.map(u => [u.id,u]));
 const lines = (s, n) => s.trim().split('\n').map(l => l.split('|'));
 
 // ===== TRẠNG THÁI =====
-const DEFAULT = {v:1, t:0, srs:{}, wr:{}, units:{}, streak:{n:0,last:''}, reviews:0, set:{py:true, zy:true, hv:true, color:true, rate:0.85, wmode:'trace'}};
+const DEFAULT = {v:1, t:0, srs:{}, wr:{}, my:[], day:{}, phon:0, goal:null, units:{}, streak:{n:0,last:''}, reviews:0, set:{py:true, zy:true, hv:true, color:true, rate:0.85, wmode:'trace'}};
 let S = load();
 function load(){
   let s = null;
@@ -1129,7 +1477,7 @@ async function pullRemote(){
   syncMode = 'cloud';
   if (snap.exists){
     const d = JSON.parse(JSON.stringify(snap.data() || {}));
-    if ((d.t||0) > (S.t||0)){ S = mergeState(d); try { localStorage.setItem('hpt-state', JSON.stringify(S)); } catch(e){} route(); }
+    if ((d.t||0) > (S.t||0)){ S = mergeState(d); try { localStorage.setItem('hpt-state', JSON.stringify(S)); } catch(e){} rebuildMy(); route(); }
     else if ((S.t||0) > (d.t||0)) pushRemote();
   } else if (S.t) pushRemote();
 }
@@ -1137,15 +1485,16 @@ async function initCaps(){
   const use = window.claude && typeof window.claude.use === 'function' ? window.claude.use : null;
   if (!use){ capsReady = true; refreshCapsViews(); return; }
   const get = n => Promise.resolve(use(n)).catch(()=>null);
-  const [db, user, sample, tts] = await Promise.all(['db','user','sample','tts'].map(get));
+  const [db, user, sample, tts, dict] = await Promise.all(['db','user','sample','tts','dictation'].map(get));
   SAMPLE = sample || null; TTS = tts || null;
+  if (dict){ try { hookDictation(dict); } catch(e){} }
   if (db && user){
     try { UID = await user.id(); } catch(e){ UID = null; }
     if (UID){ DB = db; try { await pullRemote(); } catch(e){ if (!e || e.code !== 'timeout') { DB = null; } syncMode = DB ? 'cloud' : 'local'; } }
   }
   capsReady = true; refreshCapsViews(); checkImg();
 }
-function refreshCapsViews(){ const v = currentView(); if (v === 'gia-su') route(); }
+function refreshCapsViews(){ const v = currentView(); if (['gia-su','tu-cua-toi','phat-am','hoc'].includes(v)) route(); }
 function touchStudy(){
   const t = today(), y = dstr(Date.now() - DAY);
   if (S.streak.last === t) return;
@@ -1222,6 +1571,39 @@ function hanHTML(w){
 }
 const pyHTML = py => py.split(' ').map(s => `<span class="t${sylTone(s)}">${esc(s)}</span>`).join(' ');
 const zyOf = py => pyToZhuyin(py);
+// pinyin trên từng chữ (kiểu Duolingo)
+function sylsFor(zh, py){
+  const latin = (zh.match(/[A-Za-z]+/g) || []);
+  const toks = py.split(/\s+/).map(t => t.replace(/[^a-zA-Züêāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/g,'')).filter(Boolean);
+  const out = []; let li = 0;
+  for (const t of toks){ if (li < latin.length && t === latin[li]){ li++; continue; } out.push(t); }
+  return out;
+}
+function rubyHTML(zh, py, segs, showPy = true){
+  const sy = sylsFor(zh, py); const n = [...zh].filter(c => CJK.test(c)).length;
+  if (sy.length !== n) showPy = false;
+  let k = 0;
+  const one = c => (CJK.test(c) && showPy) ? `<ruby>${esc(c)}<rt class="t${sylTone(sy[k])}">${esc(sy[k++])}</rt></ruby>` : esc(c);
+  if (!segs) return [...zh].map(one).join('');
+  return segs.map(g => g.tap ? `<button class="seg-w" data-act="seghint" data-w="${esc(g.x)}">${[...g.x].map(one).join('')}</button>` : [...g.x].map(one).join('')).join('');
+}
+// tách câu để hiển thị, giữ dấu câu
+function segDisplay(zh){
+  const out = []; const s = [...zh];
+  for (let i = 0; i < s.length;){
+    if (!CJK.test(s[i])){ let j = i; while (j < s.length && !CJK.test(s[j])) j++; out.push({x: s.slice(i,j).join(''), tap:false}); i = j; continue; }
+    let got = 1;
+    for (let L = Math.min(5, s.length - i); L > 1; L--){ if (DICT.has(s.slice(i, i+L).join(''))){ got = L; break; } }
+    const x = s.slice(i, i+got).join(''); out.push({x, tap:true}); i += got;
+  }
+  return out;
+}
+function hintFor(x){
+  const w = BYZH[x];
+  if (w) return `<b class="han">${esc(w.zh)}</b> <span class="py">${pyHTML(w.py)}</span> · <span class="hv">${esc(w.hv)}</span> · ${esc(w.vi)}`;
+  const parts = [...x].map(c => BYZH[c]).filter(Boolean);
+  return parts.length ? parts.map(w => `<b class="han">${esc(w.zh)}</b> ${esc(w.vi)}`).join(' · ') : `<b class="han">${esc(x)}</b> <span class="muted">chưa có trong từ điển của app</span>`;
+}
 function readings(w, opts={}){
   const out = [];
   if (S.set.py || opts.force) out.push(`<span class="py">${pyHTML(w.py)}</span>`);
@@ -1247,7 +1629,9 @@ function route(){
   const h = (location.hash || '#hoc').slice(1);
   session = null;
   let tab = 'hoc';
-  if (h.startsWith('bai-') && UBY[h.slice(4)]) { renderUnit(UBY[h.slice(4)]); tab = 'hoc'; }
+  if (h.startsWith('bai-') && UBY[h.slice(4)] && h !== 'bai-my') { renderUnit(UBY[h.slice(4)]); tab = 'hoc'; }
+  else if (h === 'tu-cua-toi') { renderMy(); tab = 'on-tap'; }
+  else if (h === 'phat-am') { renderPron(); tab = 'luyen'; }
   else if (h === 'on-tap') { renderReview(); tab = 'on-tap'; }
   else if (h === 'luyen') { renderPractice(); tab = 'luyen'; }
   else if (h === 'luyen-viet') { renderWriteHome(); tab = 'luyen'; }
@@ -1265,11 +1649,12 @@ function updateHeader(){
 window.addEventListener('hashchange', route);
 
 // ===== TRANG HỌC (LỘ TRÌNH) =====
+function goalDraft(){ if (!goalEdit || !goalEdit.draft) goalEdit = {draft: Object.assign({aim:'song', min:15, lv:'L2', date:''}, S.goal || {})}; return goalEdit.draft; }
 function renderHome(){
   const L = learned().length, D = dueList().length, done = UNITS.filter(u => unitStatus(u) === 'done').length;
   const next = UNITS.find(u => unitStatus(u) !== 'done') || UNITS[0];
   const lv = estLevel();
-  let h = `<section class="card hero">
+  let h = todayHTML() + `<section class="card hero">
     <div class="seal" aria-hidden="true">${lv ? lv : '入'}</div>
     <div class="hero-txt">
       <div class="eyebrow">${lv ? 'Đã vững trình độ ' + lv : 'Bạn đang ở chặng đầu'}</div>
@@ -1323,8 +1708,7 @@ function wordRow(w){
 }
 function sentRow(s){
   return `<div class="sent">
-    <div class="sent-top"><span class="han">${esc(s.zh)}</span>${spk(s.zh)}</div>
-    ${S.set.py ? `<div class="py">${esc(s.py)}</div>` : ''}
+    <div class="sent-top"><span class="han rb">${S.set.py ? rubyHTML(s.zh, s.py) : esc(s.zh)}</span>${spk(s.zh)}</div>
     ${S.set.zy ? `<div class="zy">${esc(pyToZhuyin(s.py))}</div>` : ''}
     <div class="vi">${esc(s.vi)}</div>
   </div>`;
@@ -1343,18 +1727,19 @@ function renderUnit(u){
     <h1>${esc(u.t)}</h1>
     <div class="ustat"><span class="pill ${unitStatus(u)}">${st.done ? 'Đã hoàn thành' : p + '% từ đã học'}</span>${st.best != null ? `<span class="muted">Điểm kiểm tra cao nhất: ${st.best}%</span>` : ''}</div>
   </header>
+  <div class="actions">
+    <button class="btn primary" data-act="learn" data-u="${u.id}">Học thẻ</button>
+    <button class="btn" data-act="utest" data-u="${u.id}">Kiểm tra bài</button>
+    <button class="btn" data-act="utrans" data-u="${u.id}">Dịch câu</button>
+    <button class="btn" data-act="uorder" data-u="${u.id}">Sắp xếp câu</button>
+    <button class="btn" data-act="uwrite" data-u="${u.id}">Luyện viết</button>
+  </div>
   <div class="seg" role="tablist">
     <button role="tab" class="${unitTab==='tu'?'on':''}" data-act="utab" data-v="tu">Từ vựng</button>
     <button role="tab" class="${unitTab==='np'?'on':''}" data-act="utab" data-v="np">Ngữ pháp</button>
     <button role="tab" class="${unitTab==='cau'?'on':''}" data-act="utab" data-v="cau">Mẫu câu</button>
   </div>
-  ${body}
-  <div class="actions">
-    <button class="btn primary" data-act="learn" data-u="${u.id}">Học thẻ</button>
-    <button class="btn" data-act="utest" data-u="${u.id}">Kiểm tra bài</button>
-    <button class="btn" data-act="uorder" data-u="${u.id}">Sắp xếp câu</button>
-    <button class="btn" data-act="uwrite" data-u="${u.id}">Luyện viết</button>
-  </div>`;
+  ${body}`;
 }
 
 // ===== CHI TIẾT TỪ (BẢNG TRƯỢT) =====
@@ -1369,12 +1754,16 @@ function wordSheet(zh){
     <dl class="kv">
       <dt>Hán Việt</dt><dd class="hvbig">${esc(w.hv)}</dd>
       <dt>Nghĩa</dt><dd>${esc(w.vi)}</dd>
-      <dt>Bài</dt><dd>Bài ${u.n} · ${esc(u.t)}</dd>
+      <dt>${u.id === 'my' ? 'Nguồn' : 'Bài'}</dt><dd>${u.id === 'my' ? 'Từ của tôi' : 'Bài ' + u.n + ' · ' + esc(u.t)}</dd>
       <dt>Ôn tập</dt><dd>${c ? (c.r > 0 ? 'Ôn lại sau ' + (c.d > Date.now() ? Math.max(1, Math.round((c.d-Date.now())/DAY)) + ' ngày' : 'hôm nay') : 'Đang học') : 'Chưa học'}</dd>
     </dl>
+    ${w.ex && w.ex.zh ? `<div class="ex"><span class="han">${esc(w.ex.zh)}</span>${spk(w.ex.zh)}<div class="py">${esc(w.ex.py || '')}</div><div>${esc(w.ex.vi || '')}</div></div>` : ''}
+    ${w.note ? `<p class="muted small">${esc(w.note)}</p>` : ''}
     <div class="row2">
       <button class="btn primary" data-act="say" data-t="${esc(w.zh)}">${ICON.spk} Nghe</button>
+      <button class="btn" data-act="pronword" data-zh="${esc(w.zh)}">Luyện phát âm</button>
       <button class="btn" data-act="askword" data-zh="${esc(w.zh)}">Hỏi gia sư về từ này</button>
+      ${w.u === 'my' ? `<button class="btn ghost" data-act="mydel" data-zh="${esc(w.zh)}">Xóa khỏi từ của tôi</button>` : ''}
     </div>
   </div>`);
   say(w.zh);
@@ -1389,7 +1778,7 @@ function startCards(words, mode, title){
 function renderCards(){
   const s = session; const w = s.queue[0];
   if (!w){
-    touchStudy(); save();
+    touchStudy(); markToday(s.tag); save();
     view.innerHTML = `<div class="done-box card"><div class="seal">好</div><h2>Hoàn thành ${s.total} thẻ</h2><p class="muted">Các từ này sẽ quay lại đúng lúc bạn sắp quên.</p>
       <div class="row2"><button class="btn primary" data-act="back">Xong</button><button class="btn" data-act="open" data-h="luyen">Làm bài luyện tập</button></div></div>`;
     updateHeader(); return;
@@ -1437,6 +1826,7 @@ function renderReview(){
     <div class="stat"><b>${L.length}</b><span>đã học</span></div>
     <div class="stat"><b>${M.length}</b><span>đã thuộc (≥21 ngày)</span></div>
   </div>
+  <a class="card wcard" href="#tu-cua-toi"><span class="han wbig">詞</span><span><b>Từ của tôi (${MY.words.length})</b><small class="muted">Thêm từ gặp ngoài đời, chụp ảnh menu, biển báo để hỏi</small></span>${ICON.back.replace('m15 18-6-6 6-6','m9 18 6-6-6-6')}</a>
   <h2 class="sec small">Kiểu thẻ</h2>
   <div class="chips">
     ${[['han','Chữ → Nghĩa'],['vi','Nghĩa → Chữ'],['listen','Nghe → Chữ']].map(([v,l]) => `<button class="chip ${reviewMode===v?'on':''}" data-act="rmode" data-v="${v}">${l}</button>`).join('')}
@@ -1451,12 +1841,13 @@ function renderReview(){
 
 // ===== LUYỆN TẬP (TRẮC NGHIỆM) =====
 let pSrc = 'learned', pType = 'mix';
-const QTYPES = [['mix','Hỗn hợp'],['meaning','Chữ → Nghĩa'],['han','Nghĩa → Chữ'],['listen','Nghe → Chữ'],['tone','Thanh điệu'],['pinyin','Phiên âm'],['order','Sắp xếp câu']];
+const QTYPES = [['mix','Hỗn hợp'],['meaning','Chữ → Nghĩa'],['han','Nghĩa → Chữ'],['listen','Nghe → Chữ'],['tone','Thanh điệu'],['pinyin','Phiên âm'],['trans','Dịch Trung → Việt'],['order','Sắp xếp câu']];
 function renderPractice(){
   const L = learned();
   view.innerHTML = `
   <h1 class="ptitle">Luyện tập</h1>
   <a class="card wcard" href="#luyen-viet"><span class="han wbig">寫</span><span><b>Luyện viết</b><small class="muted">Viết tay chữ Hán trên ô 田字格 và gõ câu phồn thể</small></span>${ICON.back.replace('m15 18-6-6 6-6','m9 18 6-6-6-6')}</a>
+  <a class="card wcard" href="#phat-am"><span class="han wbig">聲</span><span><b>Luyện phát âm</b><small class="muted">Ghi âm, so đường cao độ thanh điệu, nhận dạng câu bạn đọc</small></span>${ICON.back.replace('m15 18-6-6 6-6','m9 18 6-6-6-6')}</a>
   <h2 class="sec small">Trắc nghiệm</h2>
   <p class="lead">10 câu mỗi lượt. Câu sai sẽ được đưa vào lịch ôn sớm hơn.</p>
   <h2 class="sec small">Lấy từ</h2>
@@ -1464,6 +1855,7 @@ function renderPractice(){
     <button class="chip ${pSrc==='learned'?'on':''}" data-act="psrc" data-v="learned">Từ đã học (${L.length})</button>
     ${LEVELS.map(l => `<button class="chip ${pSrc===l.id?'on':''}" data-act="psrc" data-v="${l.id}">${l.id}</button>`).join('')}
     <button class="chip ${pSrc==='all'?'on':''}" data-act="psrc" data-v="all">Tất cả</button>
+    ${MY.words.length ? `<button class="chip ${pSrc==='my'?'on':''}" data-act="psrc" data-v="my">Từ của tôi (${MY.words.length})</button>` : ''}
   </div>
   <h2 class="sec small">Dạng bài</h2>
   <div class="chips">
@@ -1511,7 +1903,7 @@ function makeQuestion(type, w, pool){
   const others = n => pick(pool.filter(x => x.zh !== w.zh), n);
   if (type === 'meaning'){
     const opts = shuffle([w, ...dedupe(others(12), x => x.vi, w.vi).slice(0,3)]);
-    return {type, w, prompt:`<div class="han huge">${hanHTML(w)}</div>${spk(w.zh)}`, q:'Nghĩa của từ này là gì?', opts: opts.map(o => ({t: esc(o.vi), ok: o.zh === w.zh}))};
+    return {type, w, prompt:`<div class="han huge">${hanHTML(w)}</div>${S.set.py ? `<div class="py">${pyHTML(w.py)}</div>` : ''}${spk(w.zh)}`, q:'Nghĩa của từ này là gì?', opts: opts.map(o => ({t: esc(o.vi), ok: o.zh === w.zh}))};
   }
   if (type === 'han' || type === 'listen'){
     const opts = shuffle([w, ...dedupe(others(12), x => x.zh, w.zh).slice(0,3)]);
@@ -1538,19 +1930,28 @@ function makeQuestion(type, w, pool){
   }
 }
 function dedupe(arr, key, exclude){ const seen = new Set([exclude]); return arr.filter(x => { const k = key(x); if (seen.has(k)) return false; seen.add(k); return true; }); }
+const viToks = v => v.toLowerCase().replace(/\([^)]*\)/g,' ').replace(/[.,!?;:…"“”'’‘()\-–—]/g,' ').split(/\s+/).filter(Boolean);
+function qCorrect(q){
+  const built = q.picked.map(k => q.tiles.find(t => t.k === k).x);
+  if (q.type === 'trans') return built.join(' ') === viToks(q.s.vi).join(' ');
+  return built.join('') === q.s.zh.replace(/[，。！？、；：\s]/g,'');
+}
 function startQuiz(src, type, opts={}){
   const pool = poolFor(src); const qs = [];
-  let types = type === 'mix' ? ['meaning','han','pinyin','tone', ...(canSpeak() ? ['listen'] : []), 'order'] : [type];
+  let types = type === 'mix' ? ['meaning','han','pinyin','tone', ...(canSpeak() ? ['listen'] : []), 'order', 'trans'] : [type];
   if (type === 'listen' && !canSpeak()){ toast('Máy chưa hỗ trợ đọc, chuyển sang dạng Nghĩa → Chữ.'); types = ['han']; }
   const sents = shuffle(sentPoolFor(src));
   const words = shuffle(pool);
   const toneWords = shuffle(pool.filter(w => [...w.zh].length === 1 && sylTone(w.py) < 5));
-  const N = type === 'order' ? Math.min(10, sents.length) : 10;
+  const N = (type === 'order' || type === 'trans') ? Math.min(10, sents.length) : 10;
+  const allVi = [...new Set(UNITS.flatMap(u => u.sents).flatMap(x => viToks(x.vi)))];
   if (!N){ toast('Chưa có câu để luyện.'); return; }
   for (let i = 0; i < N; i++){
     let t = types[i % types.length];
     if (type === 'mix') t = types[Math.floor(Math.random()*types.length)];
     if (t === 'order'){ const s = sents.pop(); if (s){ qs.push({type:'order', s, tiles: shuffle(segment(s.zh).map((x,k)=>({x,k}))), picked:[]}); continue; } t = 'meaning'; }
+    if (t === 'trans'){ const s = sents.pop(); if (s){ const tk = viToks(s.vi); const dis = pick(allVi.filter(x => !tk.includes(x)), Math.min(4, Math.max(2, 14 - tk.length)));
+      qs.push({type:'trans', s, segs: segDisplay(s.zh), tiles: shuffle([...tk, ...dis].map((x,k)=>({x,k}))), picked:[], hint:null}); continue; } t = 'meaning'; }
     if (t === 'tone'){ const w = toneWords.pop(); if (w){ qs.push(makeQuestion('tone', w, pool)); continue; } t = 'meaning'; }
     const w = words[i % words.length];
     qs.push(makeQuestion(t, w, pool.length >= 4 ? pool : ALL));
@@ -1562,7 +1963,16 @@ function renderQuiz(){
   const s = session, q = s.qs[s.i];
   if (!q) return renderQuizEnd();
   let body;
-  if (q.type === 'order'){
+  if (q.type === 'trans'){
+    const ok = s.answered && qCorrect(q);
+    body = `<p class="qq">Dịch câu này sang tiếng Việt</p>
+    <div class="trans-src"><div class="han rb big2">${rubyHTML(q.s.zh, q.s.py, q.segs, S.set.py)}</div>${spk(q.s.zh)}</div>
+    <div class="seg-hint">${q.hint ? hintFor(q.hint) : '<span class="muted">Chạm vào một từ để xem nghĩa</span>'}</div>
+    <div class="answer-line vi-line ${s.answered ? (ok ? 'ok' : 'bad') : ''}">${q.picked.map(k => `<button class="tile-w vi on" data-act="unpick" data-k="${k}" ${s.answered?'disabled':''}>${esc(q.tiles.find(t=>t.k===k).x)}</button>`).join('') || '<span class="muted">…</span>'}</div>
+    <div class="tile-bank">${q.tiles.filter(t => !q.picked.includes(t.k)).map(t => `<button class="tile-w vi" data-act="pickt" data-k="${t.k}" ${s.answered?'disabled':''}>${esc(t.x)}</button>`).join('')}</div>
+    ${s.answered ? `<div class="feedback ${ok ? 'ok' : 'bad'}"><b>${ok ? 'Chính xác!' : 'Chưa đúng.'}</b> ${esc(q.s.vi)}</div>`
+      : `<button class="btn primary wide" data-act="checkorder" ${q.picked.length ? '' : 'disabled'}>Kiểm tra</button>`}`;
+  } else if (q.type === 'order'){
     const target = q.s.zh.replace(/[，。！？、；：\s]/g,'');
     const built = q.picked.map(k => q.tiles.find(t => t.k === k).x).join('');
     const ok = s.answered && built === target;
@@ -1594,11 +2004,11 @@ function answer(k){
 function markWrong(zh){ if (S.srs[zh]){ S.srs[zh].d = Date.now(); save(); } }
 function renderQuizEnd(){
   const s = session, pct = Math.round(100 * s.score / s.qs.length);
-  touchStudy();
+  touchStudy(); markToday(s.tag); if (s.type === 'tone') S.phon = (S.phon || 0) + 1;
   let msg = '';
   if (s.unit){
     const st = S.units[s.unit] = S.units[s.unit] || {};
-    st.best = Math.max(st.best || 0, pct);
+    st.best = Math.max(st.best || 0, pct); st.t = Date.now();
     if (pct >= 80){ st.done = true; UBY[s.unit].words.forEach(w => { if (!S.srs[w.zh]) S.srs[w.zh] = {e:2.5,i:1,r:1,d:Date.now()+DAY,l:0}; }); msg = 'Bạn đã hoàn thành bài này. Các từ được đưa vào lịch ôn.'; }
     else msg = 'Cần đạt 80% để hoàn thành bài. Học thẻ thêm một lượt rồi thử lại nhé.';
   }
@@ -1700,7 +2110,7 @@ async function tutorSend(text, hidden=false){
   try {
     const r = await SAMPLE(hist, {onText: ({text}) => { ai.content = text; paint(); }, signal: tutor.ctrl.signal, cache:false, modelTier:'default'});
     if (r && r.text) ai.content = r.text;
-    touchStudy(); save();
+    touchStudy(); markPending('tutor'); save();
   } catch(e){
     const aborted = tutor.ctrl && tutor.ctrl.signal.aborted;
     if (e && e.text) ai.content = e.text;
@@ -1815,7 +2225,7 @@ function renderWriteHome(){
   const src = `<div class="chips">
     <button class="chip ${wSrc==='learned'?'on':''}" data-act="wsrc" data-v="learned">Từ đã học (${learned().length})</button>
     ${LEVELS.map(l => `<button class="chip ${wSrc===l.id?'on':''}" data-act="wsrc" data-v="${l.id}">${l.id}</button>`).join('')}
-    <button class="chip ${wSrc==='all'?'on':''}" data-act="wsrc" data-v="all">Tất cả</button></div>`;
+    <button class="chip ${wSrc==='all'?'on':''}" data-act="wsrc" data-v="all">Tất cả</button>${MY.words.length ? `<button class="chip ${wSrc==='my'?'on':''}" data-act="wsrc" data-v="my">Từ của tôi</button>` : ''}</div>`;
   let body;
   if (wTab === 'tay'){
     const wm = S.set.wmode || 'trace';
@@ -1956,7 +2366,7 @@ function handRate(q){
 }
 function renderHandEnd(){
   const s = session, bad = s.res.filter(x => x.q === 0), mid = s.res.filter(x => x.q === 1), ok = s.res.filter(x => x.q === 2);
-  s.again = [...bad, ...mid].map(x => x.it);
+  s.again = [...bad, ...mid].map(x => x.it); markToday(s.tag);
   view.innerHTML = `<div class="done-box card">
     <div class="seal">寫</div>
     <h2>Viết xong ${s.res.length} chữ</h2>
@@ -1985,7 +2395,7 @@ function lcsMask(a, b){ // đánh dấu ký tự của a có trong chuỗi con c
 function renderSentW(){
   const s = session, it = s.items[s.i];
   if (!it){
-    touchStudy(); save();
+    touchStudy(); markToday(s.tag); save();
     view.innerHTML = `<div class="done-box card"><div class="seal">${s.ok === s.items.length ? '優' : '寫'}</div><h2>${s.ok}/${s.items.length} câu viết đúng hoàn toàn</h2>
       <p class="muted">Câu khác đáp án chưa chắc đã sai: nhờ gia sư xem giúp khi bạn viết theo cách khác.</p>
       <div class="row2"><button class="btn primary" data-act="sagain">Làm lượt mới</button><button class="btn" data-act="back">Xong</button></div></div>`;
@@ -2029,6 +2439,529 @@ Trả lời bằng tiếng Việt, tối đa 4 dòng, không dùng markdown. N�
 }
 async function checkImg(){ try { imgOK = !!(SAMPLE && SAMPLE.limits && (await SAMPLE.limits()).images); } catch(e){ imgOK = false; } if (currentView() === 'luyen-viet') renderWriteHome(); }
 
+// ===== TỪ CỦA TÔI =====
+const MY = {id:'my', n:'★', lv:'Riêng', t:'Từ của tôi', zh:'我的詞', words:[], sents:[], g:[]};
+UBY.my = MY;
+function rebuildMy(){
+  for (let i = ALL.length - 1; i >= 0; i--) if (ALL[i].u === 'my') ALL.splice(i, 1);
+  for (const k of Object.keys(BYZH)) if (BYZH[k].u === 'my') delete BYZH[k];
+  MY.words = []; MY.sents = [];
+  (S.my || []).forEach(m => {
+    if (!m || !m.zh || BYZH[m.zh]) return;
+    const w = {zh:m.zh, py:m.py || '', hv:m.hv || '', vi:m.vi || '', u:'my', ex:m.ex || null, note:m.note || ''};
+    ALL.push(w); BYZH[w.zh] = w; MY.words.push(w); DICT.add(w.zh);
+    if (m.ex && m.ex.zh && m.ex.vi) MY.sents.push({zh:m.ex.zh, py:m.ex.py || '', vi:m.ex.vi});
+  });
+}
+function addMyWords(list){
+  let added = 0, had = 0;
+  S.my = S.my || [];
+  for (const raw of list){
+    const zh = String(raw.zh || '').trim(); if (!zh || !CJK.test(zh)) continue;
+    const exists = BYZH[zh];
+    if (exists && exists.u !== 'my') had++;
+    else if (!S.my.some(m => m.zh === zh)){
+      S.my.push({zh, py: String(raw.py || '').trim(), hv: String(raw.hv || '').trim().toLowerCase(), vi: String(raw.vi || '').trim(),
+        ex: raw.ex && raw.ex.zh ? {zh:String(raw.ex.zh), py:String(raw.ex.py || ''), vi:String(raw.ex.vi || '')} : null, note: String(raw.note || ''), t: Date.now()});
+      added++;
+    }
+    if (!S.srs[zh]) S.srs[zh] = {e:2.5, i:0, r:0, d:Date.now(), l:0};
+  }
+  save(); rebuildMy(); updateHeader();
+  return {added, had};
+}
+async function askJSON(prompt, opts = {}){
+  const r = await SAMPLE(prompt, Object.assign({modelTier:'default', cache:false}, opts));
+  const t = (r && r.text) || '';
+  const m = t.match(/\{[\s\S]*\}/);
+  if (!m) throw {code:'parse'};
+  return JSON.parse(m[0]);
+}
+const WORD_SPEC = `Mỗi phần tử của "words" là: {"zh":"chữ phồn thể theo cách dùng ở Đài Loan","py":"pinyin có dấu thanh, mỗi âm tiết cách nhau một dấu cách, số âm tiết bằng số chữ, đọc theo chuẩn Đài Loan (ví dụ 垃圾 lè sè, 星期 xīng qí)","hv":"âm Hán Việt viết thường, mỗi âm cách nhau một dấu cách, số âm bằng số chữ","vi":"nghĩa tiếng Việt ngắn gọn","ex":{"zh":"một câu ví dụ ngắn, tự nhiên trong đời sống ở Đài Loan, chữ phồn thể","py":"pinyin của câu ví dụ","vi":"nghĩa tiếng Việt của câu ví dụ"},"note":"một câu tiếng Việt: dùng khi nào, hay gặp ở đâu ở Đài Loan"}`;
+let my = {tab:'add', input:'', busy:false, drafts:null, err:'', q:'', photo:null, pbusy:false, pres:null, perr:''};
+function myErr(e){
+  if (e && e.code === 'not_granted'){ SAMPLE = null; return 'Bạn chưa cho phép app hỏi Claude.'; }
+  if (e && e.code === 'rate_limited') return 'Claude đang bận, thử lại sau ít phút.';
+  return 'Chưa xử lý được, thử lại nhé.';
+}
+async function myFill(){
+  const input = ($('#myin') && $('#myin').value.trim()) || my.input;
+  my.input = input; if (!input){ toast('Hãy gõ hoặc dán một từ.'); return; }
+  if (!SAMPLE){ toast('Cần mở app trong Claude để AI điền giúp. Bạn có thể tự điền ở dưới.'); return; }
+  my.busy = true; my.err = ''; renderMy();
+  try {
+    const j = await askJSON(`Một học viên người Việt đang sống ở Đài Loan gặp nội dung sau ngoài đời và muốn lưu để học: """${input}"""
+Nội dung có thể là chữ Hán (phồn hoặc giản thể), pinyin, hoặc nghĩa tiếng Việt, có thể gồm nhiều từ cách nhau bởi dấu phẩy hoặc xuống dòng. Hãy xác định từng từ hoặc cụm từ tiếng Trung (tối đa 10), đổi sang chữ phồn thể và cách nói của Đài Loan.
+Chỉ trả về JSON dạng {"words":[...]}, không viết gì khác.
+${WORD_SPEC}`);
+    my.drafts = (j.words || []).filter(w => w && w.zh).slice(0, 10).map(w => Object.assign({keep:true}, w));
+    if (!my.drafts.length) my.err = 'AI không tìm thấy từ tiếng Trung nào trong nội dung này.';
+  } catch(e){ my.err = myErr(e); }
+  finally { my.busy = false; if (currentView() === 'tu-cua-toi') renderMy(); }
+}
+function draftHTML(d, i){
+  const zy = d.py ? pyToZhuyin(d.py) : '';
+  const known = BYZH[d.zh] && BYZH[d.zh].u !== 'my';
+  return `<div class="draft card">
+    <label class="keep"><input type="checkbox" data-draft="${i}" data-f="keep" ${d.keep ? 'checked' : ''}><span>Lưu từ này</span></label>
+    <div class="dgrid">
+      <label>Chữ<input class="inp han" data-draft="${i}" data-f="zh" value="${esc(d.zh)}"></label>
+      <label>Pinyin<input class="inp" data-draft="${i}" data-f="py" value="${esc(d.py || '')}"></label>
+      <label>Hán Việt<input class="inp" data-draft="${i}" data-f="hv" value="${esc(d.hv || '')}"></label>
+      <label>Nghĩa<input class="inp" data-draft="${i}" data-f="vi" value="${esc(d.vi || '')}"></label>
+    </div>
+    <div class="zy">${esc(zy)}</div>
+    ${d.ex && d.ex.zh ? `<div class="ex"><span class="han">${esc(d.ex.zh)}</span>${spk(d.ex.zh)}<div class="py">${esc(d.ex.py || '')}</div><div>${esc(d.ex.vi || '')}</div></div>` : ''}
+    ${d.note ? `<p class="muted small">${esc(d.note)}</p>` : ''}
+    ${known ? `<p class="small hvok">Từ này đã có trong Bài ${UBY[BYZH[d.zh].u].n}; lưu sẽ đưa nó vào thẻ ôn.</p>` : ''}
+  </div>`;
+}
+function wordCard(w, saveAct, i){
+  const saved = !!S.srs[w.zh];
+  return `<div class="pw">
+    <span class="han big">${esc(w.zh)}</span>
+    <span class="wmid"><span class="py">${esc(w.py || '')}</span><span class="vi">${esc(w.vi || '')}</span>${w.hv ? `<span class="hv l">${esc(w.hv)}</span>` : ''}</span>
+    ${spk(w.zh)}
+    <button class="btn sm ${saved ? 'ghost' : ''}" data-act="${saveAct}" data-i="${i}" ${saved ? 'disabled' : ''}>${saved ? 'Đã lưu' : 'Lưu'}</button>
+  </div>`;
+}
+function renderMy(){
+  const tabs = [['add','Thêm từ'],['photo','Chụp ảnh hỏi'],['list',`Danh sách (${MY.words.length})`]];
+  let body = '';
+  if (my.tab === 'add'){
+    body = `<p class="lead">Gõ hoặc dán từ bạn gặp ngoài đời (chữ Hán, pinyin hay tiếng Việt đều được, nhiều từ thì cách nhau bằng dấu phẩy). AI điền pinyin, Hán Việt, nghĩa và câu ví dụ, rồi từ được đưa vào thẻ ôn.</p>
+    <label class="sr" for="myin">Từ cần thêm</label>
+    <textarea id="myin" class="inp area han" rows="2" placeholder="少冰, 半糖, 學餐…">${esc(my.input)}</textarea>
+    ${SAMPLE ? `<button class="btn primary wide" data-act="myfill" ${my.busy ? 'disabled' : ''}>${my.busy ? 'AI đang điền…' : 'AI điền thông tin'}</button>` : `<p class="muted small">AI điền tự động chỉ chạy khi mở app trong Claude. Ở đây bạn tự điền được.</p><button class="btn wide" data-act="mymanual">Tự điền thông tin</button>`}
+    ${my.err ? `<div class="feedback bad">${esc(my.err)}</div>` : ''}
+    ${my.drafts ? `<div class="stack">${my.drafts.map(draftHTML).join('')}</div>
+      <div class="row2"><button class="btn primary" data-act="mysave">Lưu vào thẻ ôn</button><button class="btn" data-act="mycancel">Bỏ</button></div>` : ''}`;
+  } else if (my.tab === 'photo'){
+    const r = my.pres;
+    body = `<p class="lead">Chụp menu, biển báo, thông báo của trường hay nhãn hàng. App đọc chữ trong ảnh, giải thích từng dòng và cho bạn lưu từ mới.</p>
+    ${!SAMPLE ? `<div class="card calm"><b>Cần mở app trong Claude</b><span class="muted">Tính năng này dùng AI đọc ảnh nên chỉ chạy khi app mở trong Claude.</span></div>` : `
+    <label class="sr" for="myq">Câu hỏi thêm</label>
+    <input id="myq" class="inp" placeholder="Hỏi thêm (không bắt buộc), ví dụ: món nào không cay?" value="${esc(my.q)}">
+    <div class="row2">
+      <label class="btn primary" for="phcam">Chụp ảnh</label>
+      <label class="btn" for="phlib">Chọn ảnh có sẵn</label>
+    </div>
+    <input type="file" id="phcam" accept="image/*" capture="environment" hidden>
+    <input type="file" id="phlib" accept="image/*" hidden>`}
+    ${my.photo ? `<img class="phprev" src="${my.photo}" alt="Ảnh bạn vừa chụp">` : ''}
+    ${my.pbusy ? `<div class="card calm"><span class="muted">AI đang đọc ảnh…</span></div>` : ''}
+    ${my.perr ? `<div class="feedback bad">${esc(my.perr)}</div>` : ''}
+    ${r ? `
+      <div class="card gram"><h3>${esc(r.kind || 'Ảnh của bạn')}</h3><p>${esc(r.summary || '')}</p>${r.answer ? `<p class="m-hint">${esc(r.answer)}</p>` : ''}</div>
+      ${(r.lines || []).length ? `<h2 class="sec small">Từng dòng trong ảnh</h2>` + r.lines.map(l => `<div class="sent"><div class="sent-top"><span class="han">${esc(l.zh || '')}</span>${spk(l.zh || '')}</div><div class="py">${esc(l.py || '')}</div><div class="vi">${esc(l.vi || '')}</div></div>`).join('') : ''}
+      ${(r.words || []).length ? `<h2 class="sec small">Từ nên học</h2><div class="list">${r.words.map((w,i) => wordCard(w, 'phsave', i)).join('')}</div>
+        <button class="btn primary wide" data-act="phsaveall">Lưu tất cả vào thẻ ôn</button>` : ''}` : ''}`;
+  } else {
+    body = MY.words.length ? `<p class="lead">Những từ này nằm trong thẻ ôn như từ trong bài. Bạn có thể luyện chúng ở tab Luyện tập, chọn nguồn “Từ của tôi”.</p>
+      <div class="list">${MY.words.slice().reverse().map(wordRow).join('')}</div>`
+      : `<div class="card calm"><b>Chưa có từ nào</b><span class="muted">Thêm từ bạn gặp ở quán trà sữa, trên biển báo hay trong lớp.</span><button class="btn primary" data-act="mytab" data-v="add">Thêm từ đầu tiên</button></div>`;
+  }
+  view.innerHTML = `<h1 class="ptitle">Từ của tôi</h1>
+  <div class="seg three" role="tablist">${tabs.map(([v,l]) => `<button role="tab" class="${my.tab===v?'on':''}" data-act="mytab" data-v="${v}">${l}</button>`).join('')}</div>${body}`;
+  const ta = $('#myin'); if (ta) ta.addEventListener('input', () => { my.input = ta.value; });
+  const q = $('#myq'); if (q) q.addEventListener('input', () => { my.q = q.value; });
+  document.querySelectorAll('[data-draft]').forEach(el => el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', () => {
+    const d = my.drafts[+el.dataset.draft]; if (!d) return;
+    if (el.dataset.f === 'keep') d.keep = el.checked; else d[el.dataset.f] = el.value;
+  }));
+  ['phcam','phlib'].forEach(id => { const f = $('#' + id); if (f) f.addEventListener('change', () => { if (f.files && f.files[0]) photoAsk(f.files[0]); }); });
+}
+function shrinkImage(file, max){
+  return new Promise((res, rej) => {
+    const img = new Image(); const url = URL.createObjectURL(file);
+    img.onload = () => { const sc = Math.min(1, max / Math.max(img.width, img.height)); const c = document.createElement('canvas');
+      c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); c.toBlob(b => b ? res(b) : rej({code:'image'}), 'image/jpeg', 0.85); };
+    img.onerror = () => { URL.revokeObjectURL(url); rej({code:'image'}); };
+    img.src = url;
+  });
+}
+async function photoAsk(file){
+  if (!SAMPLE) return;
+  my.pbusy = true; my.perr = ''; my.pres = null;
+  try {
+    const blob = await shrinkImage(file, 1400);
+    if (my.photo) URL.revokeObjectURL(my.photo);
+    my.photo = URL.createObjectURL(blob); renderMy();
+    let lim = null; try { lim = SAMPLE.limits ? await SAMPLE.limits() : null; } catch(_){}
+    if (lim && !lim.images){ throw {code:'noimg'}; }
+    my.pres = await askJSON(`Ảnh đính kèm do một sinh viên người Việt đang sống ở Đài Loan chụp (có thể là menu, biển báo, thông báo của trường, nhãn sản phẩm, hóa đơn…). ${my.q ? `Câu hỏi của họ: "${my.q}". ` : ''}Hãy đọc chữ trong ảnh và giải thích cho người mới học tiếng Trung.
+Chỉ trả về JSON, không viết gì khác:
+{"kind":"loại ảnh, vài chữ tiếng Việt","summary":"2–3 câu tiếng Việt: ảnh nói gì, họ cần làm gì","answer":"trả lời câu hỏi của họ nếu có, nếu không có thì chuỗi rỗng","lines":[{"zh":"một dòng chữ trong ảnh, giữ chữ phồn thể","py":"pinyin có dấu","vi":"nghĩa tiếng Việt"}],"words":[...]}
+"lines": tối đa 15 dòng quan trọng nhất, theo thứ tự trong ảnh. "words": 4–12 từ đáng học nhất cho cuộc sống ở Đài Loan.
+${WORD_SPEC}
+Nếu ảnh không có chữ Hán, để "lines" và "words" là mảng rỗng và giải thích trong "summary".`, {images:[blob]});
+    touchStudy(); markPending('photo'); save();
+  } catch(e){ my.perr = e && e.code === 'noimg' ? 'Trình xem này chưa cho gửi ảnh cho Claude.' : e && e.code === 'image' ? 'Không mở được ảnh này.' : myErr(e); }
+  finally { my.pbusy = false; if (currentView() === 'tu-cua-toi') renderMy(); }
+}
+
+// ===== PHÁT ÂM: ĐƯỜNG CAO ĐỘ + NHẬN DẠNG =====
+let pr = {mode:'word', src:null, item:null, res:null, busy:false, rec:null, recog:null, lang:'zh-TW', dictOff:false};
+let DICTCAP = null;
+const T2S_PAIRS = '們们這这個个麼么時时間间邊边還还沒没樣样問问題题經经濟济發发現现認认識识讓让請请謝谢話话視视覺觉來来嗎吗歡欢飯饭說说車车學学國国語语電电書书門门開开對对會会興兴長长見见愛爱體体灣湾華华號号錢钱買买賣卖東东飛飞雞鸡醫医鐵铁頭头聽听讀读寫写歲岁兩两萬万幾几點点餓饿塊块遠远騎骑運运廁厕樓楼壞坏樂乐動动戲戏陰阴陽阳雲云預预報报溫温濕湿涼凉嚨咙燒烧齒齿傷伤掛挂傳传訊讯載载帳帐後后裡里轉转氣气熱热傘伞風风藥药網网絡络機机腦脑碼码銀银證证簽签習习練练圖图館馆課课試试難难應应該该為为護护環环資资節节約约費费貴贵麵面幫帮謝谢';
+const S2T = {}; for (let i = 0; i < T2S_PAIRS.length; i += 2){ const t = T2S_PAIRS[i], s = T2S_PAIRS[i+1]; if (!S2T[s]) S2T[s] = t; }
+const toTrad = s => [...s].map(c => S2T[c] || c).join('');
+function pronTones(item){
+  const sy = sylsFor(item.zh, item.py); const chars = [...item.zh].filter(c => CJK.test(c));
+  if (sy.length !== chars.length) return null;
+  const t = sy.map(sylTone);
+  const sand = t.slice(); for (let i = 0; i < sand.length - 1; i++) if (t[i] === 3 && t[i+1] === 3) sand[i] = 2;
+  return chars.map((c,i) => ({c, py: sy[i], tone: t[i], exp: sand[i], last: i === chars.length - 1}));
+}
+function pronPool(){
+  const learnedW = learned().map(k => BYZH[k]).filter(Boolean);
+  const u = UNITS.find(x => unitStatus(x) !== 'done') || UNITS[0];
+  if (pr.mode === 'word'){
+    const base = pr.src && UBY[pr.src] ? UBY[pr.src].words : [...u.words, ...learnedW];
+    return base.filter(w => [...w.zh].length <= 4);
+  }
+  return pr.src && UBY[pr.src] ? UBY[pr.src].sents : [...u.sents, ...sentPoolFor('learned')];
+}
+function pronNext(){ const p = pronPool(); pr.item = p.length ? p[Math.floor(Math.random() * p.length)] : ALL[0]; pr.res = null; pr.recog = null; }
+// Mẫu thanh điệu theo thang Chao (1 thấp → 5 cao)
+function toneTemplate(exp, last){
+  return ({1:[5,5], 2:[3,5], 3: last ? [2,1,1.2,3.5] : [2,1.2,1], 4:[5,1], 5:[3,3]})[exp] || [3,3];
+}
+async function decodeAudio(ab){
+  const Ctx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  const ctx = new Ctx(1, 16000, 16000);
+  const buf = await new Promise((res, rej) => { const p = ctx.decodeAudioData(ab, res, rej); if (p && p.then) p.then(res, rej); });
+  let x = buf.getChannelData(0), sr = buf.sampleRate;
+  if (sr > 24000){ const f = Math.round(sr / 16000); const y = new Float32Array(Math.floor(x.length / f)); for (let i = 0; i < y.length; i++){ let s = 0; for (let k = 0; k < f; k++) s += x[i*f+k]; y[i] = s / f; } x = y; sr = sr / f; }
+  return {x, sr};
+}
+function pitchTrack(x, sr){
+  const W = Math.round(sr * 0.032), hop = Math.round(sr * 0.01), tMin = Math.floor(sr / 450), tMax = Math.ceil(sr / 70);
+  const n = Math.min(x.length, Math.round(sr * 8));
+  const d = new Float32Array(tMax + 2); const fr = []; let maxR = 0;
+  for (let st = 0; st + W + tMax + 1 < n; st += hop){
+    let e = 0; for (let j = 0; j < W; j++) e += x[st+j] * x[st+j];
+    const rms = Math.sqrt(e / W); if (rms > maxR) maxR = rms;
+    let run = 0, best = -1; d[0] = 1;
+    for (let tau = 1; tau <= tMax + 1; tau++){ let s = 0; for (let j = 0; j < W; j++){ const df = x[st+j] - x[st+j+tau]; s += df * df; } run += s; d[tau] = run ? s * tau / run : 1; }
+    for (let tau = tMin; tau < tMax; tau++){ if (d[tau] < 0.15){ while (tau + 1 < tMax && d[tau+1] < d[tau]) tau++; best = tau; break; } }
+    let f = 0; if (best > 0){ const a = d[best-1], b = d[best], c = d[best+1], den = a + c - 2*b; f = sr / (best + (den ? 0.5 * (a - c) / den : 0)); }
+    fr.push({f, rms});
+  }
+  const thr = maxR * 0.12;
+  let f0 = fr.map(o => (o.f && o.rms > thr) ? o.f : 0);
+  // lọc trung vị và sửa nhảy quãng tám
+  const med = (a) => { const b = a.filter(v => v).sort((p,q) => p - q); return b.length ? b[b.length >> 1] : 0; };
+  f0 = f0.map((v,i) => { if (!v) return 0; const m = med(f0.slice(Math.max(0,i-2), i+3)); if (m && (v / m > 1.6 || m / v > 1.6)) return m; return v; });
+  return f0;
+}
+function analyzePitch(f0, units){
+  const N = units.length;
+  const voiced = f0.map(v => v > 0);
+  if (voiced.filter(Boolean).length < 8) return null;
+  const fm = (() => { const b = f0.filter(v => v).sort((p,q) => p - q); return b[b.length >> 1]; })();
+  const stv = f0.map(v => v ? 12 * Math.log2(v / fm) : null);
+  const vals = stv.filter(v => v != null).sort((p,q) => p - q);
+  const lo = vals[Math.floor(vals.length * 0.05)], hi = vals[Math.floor(vals.length * 0.95)];
+  const span = Math.max(hi - lo, 7), mid = (hi + lo) / 2;
+  const chao = stv.map(v => v == null ? null : Math.min(5.5, Math.max(0.5, 1 + 4 * (v - (mid - span/2)) / span)));
+  // tìm các đoạn có tiếng
+  let runs = []; let cur = null, gap = 0;
+  chao.forEach((v,i) => { if (v != null){ if (cur && gap <= 3) cur[1] = i; else { cur = [i,i]; runs.push(cur); } gap = 0; } else gap++; });
+  runs = runs.filter(r => r[1] - r[0] >= 3);
+  if (!runs.length) return null;
+  let segs;
+  if (runs.length >= N){
+    while (runs.length > N){ let bi = 0, bg = Infinity; for (let i = 0; i < runs.length - 1; i++){ const g = runs[i+1][0] - runs[i][1]; if (g < bg){ bg = g; bi = i; } } runs.splice(bi, 2, [runs[bi][0], runs[bi+1][1]]); }
+    segs = runs;
+  } else {
+    const a = runs[0][0], b = runs[runs.length-1][1], L = (b - a + 1) / N;
+    segs = Array.from({length:N}, (_,i) => [Math.round(a + i*L), Math.round(a + (i+1)*L) - 1]);
+  }
+  return units.map((u, i) => {
+    const v = chao.slice(segs[i][0], segs[i][1] + 1).filter(x => x != null);
+    if (v.length < 3) return Object.assign({}, u, {v, det:0, ok:null});
+    const k = Math.max(1, Math.floor(v.length * 0.25));
+    const avg = a => a.reduce((p,q) => p + q, 0) / a.length;
+    const s = avg(v.slice(0, k)), e = avg(v.slice(-k)), mi = Math.min(...v.slice(k, Math.max(k+1, v.length - k))), mean = avg(v), rise = e - s;
+    let det;
+    if (s - mi > 0.6 && e - mi > 0.6) det = 3;
+    else if (rise >= 0.9) det = 2;
+    else if (rise <= -0.9) det = (mean < 2.4 && u.exp === 3) ? 3 : 4;
+    else det = mean <= 2.3 ? 3 : 1;
+    const ok = u.exp === 5 ? true : det === u.exp;
+    return Object.assign({}, u, {v, det, ok});
+  });
+}
+const TONE_DESC = {1:'đi ngang', 2:'đi lên', 3:'xuống thấp', 4:'đi xuống mạnh'};
+const TONE_NEED = {1:'cần giữ cao và phẳng', 2:'cần đi lên từ giữa lên cao', 3:'cần xuống thấp (cuối câu thì hơi lên lại)', 4:'cần rơi mạnh từ cao xuống thấp'};
+function pitchSVG(res){
+  const N = res.length, W = 320, H = 170, top = 14, bot = 130, band = W / N;
+  const y = c => bot - (c - 1) / 4 * (bot - top);
+  let g = '';
+  for (let c = 1; c <= 5; c++) g += `<line x1="0" x2="${W}" y1="${y(c)}" y2="${y(c)}" class="pgrid"/><text x="2" y="${y(c) - 2}" class="plab">${c}</text>`;
+  res.forEach((r, i) => {
+    const x0 = i * band + 10, x1 = (i + 1) * band - 6;
+    if (r.ok === false) g += `<rect x="${i*band+2}" y="${top-8}" width="${band-4}" height="${bot-top+16}" rx="6" class="pbad"/>`;
+    const tp = toneTemplate(r.exp, r.last);
+    g += `<polyline class="ptpl t${r.exp}" points="${tp.map((c,k) => `${(x0 + (x1 - x0) * k / (tp.length - 1)).toFixed(1)},${y(c).toFixed(1)}`).join(' ')}"/>`;
+    if (r.v && r.v.length > 1) g += `<polyline class="pusr" points="${r.v.map((c,k) => `${(x0 + (x1 - x0) * k / (r.v.length - 1)).toFixed(1)},${y(c).toFixed(1)}`).join(' ')}"/>`;
+    g += `<text x="${i*band + band/2}" y="${H - 18}" class="pchar" text-anchor="middle">${esc(r.c)}</text><text x="${i*band + band/2}" y="${H - 3}" class="ppy t${r.tone}" text-anchor="middle">${esc(r.py)}</text>`;
+  });
+  return `<svg class="pitch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Đường cao độ giọng bạn so với mẫu">${g}</svg>`;
+}
+function renderPron(){
+  if (!pr.item) pronNext();
+  const it = pr.item, units = pronTones(it);
+  const res = pr.res;
+  const r = pr.recog;
+  view.innerHTML = `<div class="ubar"><a class="ic" href="#luyen" aria-label="Về Luyện tập">${ICON.back}</a><span class="muted">Luyện tập</span><span></span></div>
+  <h1 class="ptitle">Luyện phát âm</h1>
+  <div class="seg two" role="tablist"><button role="tab" class="${pr.mode==='word'?'on':''}" data-act="prmode" data-v="word">Từ</button><button role="tab" class="${pr.mode==='sent'?'on':''}" data-act="prmode" data-v="sent">Câu</button></div>
+  <div class="card prtarget">
+    <div class="han rb big2">${rubyHTML(it.zh, it.py)}</div>
+    <div class="vi">${esc(it.vi)}</div>
+    <div class="row2"><button class="btn" data-act="say" data-t="${esc(it.zh)}">${ICON.spk} Nghe mẫu</button><button class="btn" data-act="prnext">Đổi ${pr.mode === 'word' ? 'từ' : 'câu'} khác</button></div>
+  </div>
+  <h2 class="sec small">1 · Đường cao độ (thanh điệu)</h2>
+  <p class="muted small">Nghe mẫu, rồi ghi âm giọng bạn đọc. Đường đen là giọng bạn, đường màu đứt nét là hình dạng thanh chuẩn.</p>
+  <div class="row2">
+    ${pr.rec ? `<button class="btn primary rec" data-act="recstop">■ Dừng ghi (${pr.rec.sec}s)</button>` : `<button class="btn primary" data-act="recstart">● Ghi âm</button>`}
+    <label class="btn" for="aufile">Dùng file ghi âm</label>
+  </div>
+  <input type="file" id="aufile" accept="audio/*" capture hidden>
+  ${pr.busy ? `<div class="card calm"><span class="muted">Đang phân tích giọng…</span></div>` : ''}
+  ${res === false ? `<div class="feedback bad">Không nghe rõ giọng trong bản ghi. Đọc to hơn, gần máy hơn và ở chỗ yên tĩnh.</div>` : ''}
+  ${res ? `<div class="card">${pitchSVG(res)}
+    <div class="prlist">${res.map(x => `<div class="pritem ${x.ok === false ? 'bad' : x.ok ? 'ok' : ''}"><span class="han">${esc(x.c)}</span><span>${x.exp === 5 ? 'Thanh nhẹ' : 'Thanh ' + x.exp}${x.exp !== x.tone ? ` <small class="muted">(biến điệu từ thanh ${x.tone})</small>` : ''}</span><span>${x.ok === null ? '<small class="muted">không nghe rõ</small>' : x.ok ? '<b class="okc">Đúng</b>' : `<b class="badc">Lệch</b> <small>${TONE_NEED[x.exp]}, bạn đang ${TONE_DESC[x.det] || 'chưa rõ'}</small>`}</span></div>`).join('')}</div>
+    <p class="muted small">Đây là ước lượng từ bản ghi của máy, để bạn thấy hướng lên xuống của giọng. Ghi lại vài lần nếu kết quả lạ.</p></div>` : ''}
+  <h2 class="sec small">2 · Đọc để app nhận dạng</h2>
+  ${DICTCAP && !pr.dictOff ? `
+    <p class="muted small">Đọc cả ${pr.mode === 'word' ? 'từ' : 'câu'}, app nghe rồi đánh dấu những chữ chưa nghe ra.</p>
+    ${r && r.on ? `<button class="btn primary rec wide" data-act="dstop">■ Dừng nghe</button>` : `<button class="btn primary wide" data-act="dstart">Bắt đầu đọc</button>`}
+    ${r ? `<div class="card recog"><small class="muted">App nghe được</small><div class="han big2">${esc((r.text + (r.partial || '')).trim() || '…')}</div>
+      ${r.done ? `<small class="muted">So với câu mẫu</small><div class="han big2">${r.mask}</div><p class="${r.miss ? 'badc' : 'okc'}">${r.miss ? r.miss + ' chữ chưa nghe ra (gạch đỏ). Nghe mẫu và đọc lại chậm, rõ từng chữ.' : 'App nghe ra đủ các chữ.'}</p>` : ''}</div>` : ''}`
+  : `<div class="card calm"><span class="muted">Nhận dạng giọng chỉ chạy khi mở app trong trình duyệt Chrome (máy tính hoặc Android) và đăng nhập Claude. Trong app Claude trên điện thoại hoặc Safari thì chưa dùng được.</span></div>`}`;
+  const f = $('#aufile');
+  if (f) f.addEventListener('change', () => { if (f.files && f.files[0]) pronAnalyze(f.files[0]); });
+}
+async function pronAnalyze(blob){
+  const units = pronTones(pr.item);
+  if (!units){ toast('Câu này chưa phân tích được.'); return; }
+  pr.busy = true; pr.res = null; renderPron();
+  try {
+    const ab = await blob.arrayBuffer();
+    const {x, sr} = await decodeAudio(ab);
+    await new Promise(r => setTimeout(r, 30));
+    const f0 = pitchTrack(x, sr);
+    const res = analyzePitch(f0, units);
+    pr.res = res || false;
+    if (res){ touchStudy(); markPending('pron'); save(); }
+  } catch(e){ pr.res = null; toast('Không đọc được file âm thanh này.'); }
+  finally { pr.busy = false; if (currentView() === 'phat-am') renderPron(); }
+}
+async function recStart(){
+  try {
+    if (!navigator.mediaDevices || !window.MediaRecorder) throw 0;
+    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    const mr = new MediaRecorder(stream); const chunks = [];
+    mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    mr.onstop = () => { stream.getTracks().forEach(t => t.stop()); const b = new Blob(chunks, {type: mr.mimeType || 'audio/webm'}); clearInterval(pr.rec && pr.rec.tm); pr.rec = null; pronAnalyze(b); };
+    pr.rec = {mr, sec:0, tm: setInterval(() => { if (!pr.rec) return; pr.rec.sec++; if (pr.rec.sec >= 8) recStop(); else { const b = $('[data-act=recstop]'); if (b) b.textContent = `■ Dừng ghi (${pr.rec.sec}s)`; } }, 1000)};
+    mr.start(); renderPron();
+  } catch(e){
+    pr.rec = null;
+    toast('Trình xem này không cho dùng micro trực tiếp. Bấm “Dùng file ghi âm” để ghi bằng ứng dụng ghi âm của máy, rồi chọn file đó.');
+  }
+}
+function recStop(){ if (pr.rec && pr.rec.mr && pr.rec.mr.state !== 'inactive') pr.rec.mr.stop(); }
+function dictStart(){
+  const d = DICTCAP; if (!d) return;
+  pr.recog = {text:'', partial:'', on:true, done:false};
+  const opts = pr.lang ? {language: pr.lang} : {};
+  d.start(opts).catch(e => {
+    if (pr.recog) pr.recog.on = false;
+    if (e && e.code === 'unavailable'){
+      if (pr.lang === 'zh-TW'){ pr.lang = 'zh'; toast('Thử lại một lần nữa nhé.'); }
+      else if (pr.lang){ pr.lang = null; toast('Thử lại một lần nữa nhé.'); }
+      else { pr.dictOff = true; }
+    } else if (e && e.code === 'not_granted'){ pr.dictOff = true; }
+    else if (e && e.code !== 'stopped') toast('Chưa nghe được, thử lại nhé.');
+    if (currentView() === 'phat-am') renderPron();
+  });
+  renderPron();
+}
+function dictFinish(){
+  const r = pr.recog; if (!r) return;
+  r.on = false; r.done = true;
+  const target = normZh(pr.item.zh), got = normZh(toTrad(r.text + (r.partial || '')));
+  r.mask = lcsMask(target, got);
+  r.miss = (r.mask.match(/<mark>/g) || []).length;
+  if (got){ touchStudy(); markPending('pron'); save(); }
+  if (currentView() === 'phat-am') renderPron();
+}
+function hookDictation(d){
+  DICTCAP = d;
+  d.onPartial(({text}) => { if (pr.recog && pr.recog.on){ pr.recog.partial = text; const el = $('.recog .big2'); if (el) el.textContent = (pr.recog.text + text).trim() || '…'; } });
+  d.onFinal(({text}) => { if (pr.recog && pr.recog.on){ pr.recog.text += text; pr.recog.partial = ''; const el = $('.recog .big2'); if (el) el.textContent = pr.recog.text.trim(); } });
+  d.onState(({state, reason}) => { if (state === 'idle' && pr.recog && pr.recog.on){ if (reason === 'unavailable' && pr.lang){ pr.lang = pr.lang === 'zh-TW' ? 'zh' : null; } dictFinish(); } });
+}
+
+// ===== HÔM NAY HỌC GÌ (theo mục tiêu) =====
+let pendingTag = null, goalEdit = false;
+const WD = ['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
+const AIMS = [
+  ['song','Giao tiếp, sống ở Đài Loan','Ưu tiên nghe nói, phát âm, nhập vai tình huống thật'],
+  ['tocfl','Thi TOCFL','Ưu tiên từ vựng, nghe hiểu, đọc hiểu theo kỳ thi'],
+  ['hoc','Đọc, viết cho việc học','Ưu tiên viết chữ, viết câu, đọc tài liệu']
+];
+const TOCFL_LV = [['L1','Level 1 (A1)',500],['L2','Level 2 (A2)',1000],['L3','Level 3 (B1)',2500],['L4','Level 4 (B2)',5000]];
+function ensureDay(){ if (!S.day || S.day.d !== today()) S.day = {d: today()}; }
+function markToday(tag){ if (!tag) return; ensureDay(); if (!S.day[tag]){ S.day[tag] = true; save(); } }
+function markPending(kind){ if (pendingTag && pendingTag.kind === kind){ markToday(pendingTag.k); pendingTag = null; } }
+function goalPace(){
+  const g = S.goal || {}; const M = g.min || 15;
+  const base = M <= 10 ? 4 : M <= 15 ? 6 : M <= 20 ? 8 : 12;
+  const out = {base, n: base, note: ''};
+  if (g.aim === 'tocfl' && g.date){
+    const lv = TOCFL_LV.find(x => x[0] === g.lv) || TOCFL_LV[1];
+    const days = Math.ceil((new Date(g.date + 'T00:00:00') - Date.now()) / DAY);
+    const have = learned().length, need = Math.max(0, lv[2] - have);
+    if (days <= 0) out.note = 'Ngày thi đã qua, hãy cập nhật ngày thi mới.';
+    else {
+      const per = Math.ceil(need / Math.max(1, Math.floor(days * 0.85)));
+      out.n = Math.min(base * 2, Math.max(base, per));
+      out.days = days; out.need = need; out.per = per; out.lv = lv;
+      if (!need) out.note = `Bạn đã học đủ khoảng ${lv[2]} từ của ${lv[1]}. Tập trung ôn và làm đề luyện.`;
+      else if (per > base * 2) out.note = `Còn ${days} ngày, thiếu khoảng ${need} từ: cần ~${per} từ/ngày, nhiều hơn mức ${M} phút cho phép. Nên tăng thời gian học hoặc chọn ngày thi muộn hơn.`;
+      else out.note = `Còn ${days} ngày, thiếu khoảng ${need} từ cho ${lv[1]}: mỗi ngày ${out.n} từ mới là kịp (chừa 15% thời gian để ôn).`;
+      if (lv[2] > ALL.length) out.note += ` App có sẵn ${ALL.length} từ; phần còn lại thêm dần qua “Từ của tôi” hoặc lớp ở trung tâm Hoa ngữ.`;
+    }
+  }
+  return out;
+}
+function freshWords(n){
+  const out = [];
+  for (const u of UNITS){ if (unitStatus(u) === 'done' && !u.words.some(w => !S.srs[w.zh])) continue; for (const w of u.words){ if (!S.srs[w.zh]) out.push(w); if (out.length >= n) return out; } }
+  return out;
+}
+function todayPlan(){
+  ensureDay();
+  const g = S.goal || {aim:'song', min:15}, M = g.min || 15, aim = g.aim || 'song';
+  const pace = goalPace();
+  const due = dueList().length;
+  const u = UNITS.find(x => unitStatus(x) !== 'done') || UNITS[UNITS.length - 1];
+  const mA = Math.max(3, Math.round(M * 0.33)), mB = Math.max(4, Math.round(M * 0.4)), mC = Math.max(3, M - mA - mB);
+  const steps = [];
+  steps.push(due ? {k:'a', t:`Ôn ${Math.min(due, 60)} thẻ đến hạn`, d:'Làm trước tiên để không quên từ đã học', m:mA, run:'review'}
+                 : {k:'a', t:'Ôn thẻ', d:'Hôm nay không có thẻ đến hạn', m:0, auto:true});
+  const phon = !learned().length && (S.phon || 0) < 2;
+  const fresh = freshWords(pace.n);
+  if (phon) steps.push({k:'b', t:'Nền tảng: luyện nghe 4 thanh điệu', d:'Làm 2 lượt nhận diện thanh trước khi vào Bài 1', m:mB, run:'tone'});
+  else if (fresh.length && !(due > 60)) steps.push({k:'b', t:`Học ${fresh.length} từ mới · Bài ${UBY[fresh[0].u].n}`, d:`${UBY[fresh[0].u].t}${aim === 'tocfl' && pace.per ? ' · theo tiến độ thi' : ''}`, m:mB, run:'learn'});
+  else if (due > 60) steps.push({k:'b', t:'Tạm dừng từ mới hôm nay', d:'Thẻ đến hạn đang nhiều, ôn hết trước đã', m:0, auto:true});
+  else if (!(S.units[u.id] && S.units[u.id].done)) steps.push({k:'b', t:`Kiểm tra Bài ${u.n} · ${u.t}`, d:'Đạt 80% để hoàn thành bài', m:mB, run:'test', u:u.id});
+  else steps.push({k:'b', t:'Ôn từ của tôi', d:'Đã xong mọi bài, ôn từ bạn tự lưu', m:mB, run:'my'});
+  // các học phần nối tiếp, chưa có bài kiểm tra chính thì vẫn có bài đang học
+  const cu = (fresh[0] && UBY[fresh[0].u]) || u;
+  const A = {
+    order:{t:`Sắp xếp câu · Bài ${cu.n}`, d:'Luyện trật tự từ, khác tiếng Việt nhiều nhất', run:'order'},
+    hand:{t:`Viết tay · Bài ${cu.n}`, d:'Viết 10 chữ trên ô 田字格', run:'hand'},
+    trans:{t:`Dịch câu · Bài ${cu.n}`, d:'Đọc câu tiếng Trung, ghép bản dịch tiếng Việt', run:'trans'},
+    pron:{t:'Luyện phát âm', d:'Ghi âm, so đường cao độ với thanh chuẩn', run:'pron'},
+    tutor:{t:'Nhập vai với Gia sư AI', d:'Một tình huống thật ở Đài Loan', run:'tutor'},
+    ask:{t:'Hỏi gia sư một điểm ngữ pháp', d:'Hỏi về câu, chữ bạn gặp trong bài hoặc trên lớp', run:'ask'},
+    photo:{t:'Chụp một thứ quanh bạn', d:'Menu, biển báo, thông báo: app giải thích, bạn lưu từ', run:'photo'},
+    listen:{t:`Nghe hiểu · Bài ${cu.n}`, d:'Nghe rồi chọn chữ đúng', run:'listen'},
+    sentw:{t:`Viết câu · Bài ${cu.n}`, d:'Gõ lại câu bằng chữ phồn thể', run:'sentw'},
+    retest:{t:'Làm lại bài kiểm tra cũ', d:'Ôn một bài đã xong như đề thi', run:'retest'},
+    pinyin:{t:`Phiên âm & thanh · Bài ${cu.n}`, d:'Chọn pinyin đúng cho chữ', run:'pinyin'}
+  };
+  const ROT = {
+    song:  ['tutor','pron','trans','order','pron','photo','tutor'],
+    tocfl: ['retest','listen','trans','order','pinyin','hand','listen'],
+    hoc:   ['ask','hand','sentw','trans','hand','sentw','order']
+  };
+  const EXTRA = {song:'tutor', tocfl:'listen', hoc:'hand'};
+  const wd = new Date().getDay();
+  if (phon) steps.push({k:'c', t:'Làm quen Chú âm ㄅㄆㄇ', d:'Đọc và nghe 6 ký hiệu mới', m:mC, run:'zhuyin'});
+  else {
+    let c = ROT[aim][wd];
+    if (c === 'retest' && !UNITS.some(x => S.units[x.id] && S.units[x.id].done)) c = 'listen';
+    steps.push(Object.assign({k:'c', m:mC, u:cu.id}, A[c]));
+    if (M >= 30){ let d = EXTRA[aim]; if (d === c) d = aim === 'song' ? 'pron' : aim === 'tocfl' ? 'trans' : 'sentw'; steps.push(Object.assign({k:'d', m:Math.max(5, Math.round(M * 0.25)), u:cu.id}, A[d])); }
+  }
+  steps.forEach(s => { s.done = !!S.day[s.k] || !!s.auto; s.fresh = s.run === 'learn' ? fresh : null; });
+  return steps;
+}
+function goalSetupHTML(){
+  const g = Object.assign({aim:'song', min:15, lv:'L2', date:''}, S.goal || {}, goalEdit ? (goalEdit.draft || {}) : {});
+  goalEdit = goalEdit || {draft: g};
+  return `<section class="card today">
+    <div class="today-h"><b>Mục tiêu của bạn</b>${S.goal ? `<button class="linkb" data-act="goalcancel">Đóng</button>` : ''}</div>
+    <p class="muted small">App xếp lịch mỗi ngày dựa trên mục tiêu và thời gian bạn có.</p>
+    <div class="goalopts">${AIMS.map(([v,l,d]) => `<button class="gopt ${g.aim===v?'on':''}" data-act="gaim" data-v="${v}"><b>${l}</b><small>${d}</small></button>`).join('')}</div>
+    <h3 class="sec small">Mỗi ngày học được</h3>
+    <div class="chips">${[10,15,20,30].map(m => `<button class="chip ${g.min===m?'on':''}" data-act="gmin" data-v="${m}">${m} phút</button>`).join('')}</div>
+    ${g.aim === 'tocfl' ? `<h3 class="sec small">Cấp độ muốn thi</h3>
+      <div class="chips">${TOCFL_LV.map(([v,l,n]) => `<button class="chip ${g.lv===v?'on':''}" data-act="glv" data-v="${v}">${l} · ${n} từ</button>`).join('')}</div>
+      <label class="range" for="gdate">Ngày thi (nếu đã biết)<input type="date" id="gdate" class="inp" value="${esc(g.date || '')}"></label>` : ''}
+    <button class="btn primary wide" data-act="gsave">Lưu và xếp lịch hôm nay</button>
+  </section>`;
+}
+function todayHTML(){
+  if (!S.goal || goalEdit) return goalSetupHTML() + quickHTML();
+  const st = todayPlan(), done = st.filter(s => s.done).length, d = new Date(), g = S.goal, pace = goalPace();
+  const aimL = (AIMS.find(a => a[0] === g.aim) || AIMS[0])[1];
+  return `<section class="card today">
+    <div class="today-h"><b>Hôm nay · ${WD[d.getDay()]} ${d.getDate()}/${d.getMonth() + 1}</b><span class="muted">${g.min} phút · xong ${done}/${st.length}</span></div>
+    <div class="goalline"><span>Mục tiêu: <b>${esc(aimL)}</b>${g.aim === 'tocfl' ? ' · ' + esc((TOCFL_LV.find(x => x[0] === g.lv) || TOCFL_LV[1])[1]) : ''}</span><button class="linkb" data-act="goaledit">Đổi</button></div>
+    ${pace.note ? `<p class="small pace">${esc(pace.note)}</p>` : ''}
+    ${st.map((s,i) => `<button class="tstep ${s.done ? 'done' : ''}" data-act="today" data-i="${i}" ${s.done || !s.run ? 'disabled' : ''}>
+      <span class="tcheck" aria-hidden="true">${s.done ? '✓' : i + 1}</span>
+      <span class="ttxt"><b>${esc(s.t)}</b><small>${esc(s.d)}</small></span>
+      ${s.m ? `<span class="tmin">${s.m}′</span>` : ''}
+    </button>`).join('')}
+    ${done === st.length ? `<p class="okc small">Xong bài hôm nay. Muốn học thêm thì vào Ôn tập hoặc Luyện tập.</p>` : ''}
+  </section>` + quickHTML();
+}
+function quickHTML(){
+  return `<div class="quick">
+    <button class="qa" data-act="myopen" data-v="add"><b>＋</b><span>Thêm từ</span></button>
+    <button class="qa" data-act="myopen" data-v="photo"><b>◉</b><span>Chụp ảnh hỏi</span></button>
+    <button class="qa" data-act="open" data-h="phat-am"><b>〜</b><span>Phát âm</span></button>
+  </div>`;
+}
+function runToday(i){
+  const s = todayPlan()[i]; if (!s || s.done || !s.run) return;
+  const u = s.u ? UBY[s.u] : null;
+  const tag = () => { if (session) session.tag = s.k; };
+  const learnedW = () => learned().map(k => BYZH[k]).filter(Boolean);
+  switch (s.run){
+    case 'review': startCards(shuffle(dueList()).slice(0,60).map(k => BYZH[k]), reviewMode, 'Ôn thẻ đến hạn'); tag(); break;
+    case 'tone': startQuiz('all', 'tone', {title:'Thanh điệu'}); tag(); break;
+    case 'learn': startCards(s.fresh, 'han', 'Từ mới hôm nay'); tag(); break;
+    case 'test': startQuiz(u.id, 'mix', {title:'Kiểm tra bài ' + u.n, unit:u.id}); tag(); break;
+    case 'my': startCards(pick(MY.words.length ? MY.words : learnedW(), 15), reviewMode, 'Từ của tôi'); tag(); break;
+    case 'order': startQuiz(u.id, 'order', {title:'Sắp xếp câu · Bài ' + u.n}); tag(); break;
+    case 'trans': startQuiz(u.id, 'trans', {title:'Dịch câu · Bài ' + u.n}); tag(); break;
+    case 'listen': startQuiz(learnedW().length >= 8 ? 'learned' : u.id, 'listen', {title:'Nghe hiểu'}); tag(); break;
+    case 'pinyin': startQuiz(u.id, 'pinyin', {title:'Phiên âm & thanh'}); tag(); break;
+    case 'retest': { const dn = UNITS.filter(x => S.units[x.id] && S.units[x.id].done); const o = dn.sort((a,b) => ((S.units[a.id].t||0) - (S.units[b.id].t||0)))[0] || u; startQuiz(o.id, 'mix', {title:'Ôn kiểm tra bài ' + o.n}); tag(); break; }
+    case 'hand': startHand(u.id, S.set.wmode || 'trace'); tag(); break;
+    case 'sentw': startSentW(u.id, 'dich'); tag(); break;
+    case 'pron': pendingTag = {k:s.k, kind:'pron'}; pr.src = u ? u.id : null; pr.mode = 'word'; pr.item = null; go('phat-am'); break;
+    case 'photo': pendingTag = {k:s.k, kind:'photo'}; my.tab = 'photo'; go('tu-cua-toi'); break;
+    case 'tutor': case 'ask': {
+      pendingTag = {k:s.k, kind:'tutor'};
+      const roles = ['711','tea','night','way','doc','job','rent'];
+      tutor.scen = s.run === 'ask' ? 'ask' : roles[Math.floor(Math.random() * roles.length)];
+      tutor.msgs = []; go('gia-su'); setTimeout(() => { if (SAMPLE) tutorStart(); }, 60); break; }
+    case 'zhuyin': markToday(s.k); go('tra-cuu-chu-am'); break;
+  }
+}
+
 // ===== XỬ LÝ SỰ KIỆN =====
 const ACT = {
   say: el => say(el.dataset.t),
@@ -2054,8 +2987,7 @@ const ACT = {
   pickt: el => { const q = session.qs[session.i]; q.picked.push(+el.dataset.k); renderQuiz(); },
   unpick: el => { const q = session.qs[session.i]; q.picked = q.picked.filter(k => k !== +el.dataset.k); renderQuiz(); },
   checkorder: () => { const s = session, q = s.qs[s.i]; s.answered = true;
-    const built = q.picked.map(k => q.tiles.find(t => t.k === k).x).join('');
-    if (built === q.s.zh.replace(/[，。！？、；：\s]/g,'')) s.score++; else s.wrong.push(...segment(q.s.zh).map(x => BYZH[x]).filter(Boolean).slice(0,2));
+    if (qCorrect(q)) s.score++; else s.wrong.push(...segment(q.s.zh).map(x => BYZH[x]).filter(Boolean).slice(0,2));
     say(q.s.zh); renderQuiz(); },
   again: () => { const s = session; const back = s.back; startQuiz(s.src, s.type, s.opts); if (session) session.back = back; },
   tlevel: el => { tutor.level = el.dataset.v; renderTutor(); },
@@ -2081,6 +3013,32 @@ const ACT = {
   sai: () => sentAI(),
   snext: () => { const s = session; s.i++; s.checked = false; s.input = ''; s.hint = false; s.ai = null; s.played = false; renderSentW(); },
   sagain: () => { const back = session.back; startSentW(wSrc, sMode); if (session) session.back = back; },
+  seghint: el => { const q = session && session.qs && session.qs[session.i]; if (!q) return; q.hint = el.dataset.w; say(el.dataset.w); renderQuiz(); },
+  utrans: el => { const u = UBY[el.dataset.u]; startQuiz(u.id, 'trans', {title:'Dịch câu · Bài ' + u.n}); },
+  today: el => runToday(+el.dataset.i),
+  goaledit: () => { goalEdit = {draft: Object.assign({aim:'song', min:15, lv:'L2', date:''}, S.goal || {})}; renderHome(); },
+  goalcancel: () => { goalEdit = false; renderHome(); },
+  gaim: el => { goalDraft().aim = el.dataset.v; renderHome(); },
+  gmin: el => { goalDraft().min = +el.dataset.v; renderHome(); },
+  glv: el => { goalDraft().lv = el.dataset.v; renderHome(); },
+  gsave: () => { const d = goalDraft(); const di = $('#gdate'); if (di) d.date = di.value; S.goal = {aim:d.aim, min:d.min, lv:d.lv, date:d.aim === 'tocfl' ? (d.date || '') : ''}; goalEdit = false; save(); renderHome(); view.scrollTop = 0; toast('Đã xếp lịch theo mục tiêu của bạn.'); },
+  myopen: el => { my.tab = el.dataset.v; go('tu-cua-toi'); },
+  mytab: el => { my.tab = el.dataset.v; renderMy(); },
+  myfill: () => myFill(),
+  mymanual: () => { my.drafts = [{keep:true, zh: my.input.trim(), py:'', hv:'', vi:''}]; renderMy(); },
+  mycancel: () => { my.drafts = null; my.err = ''; renderMy(); },
+  mysave: () => { const list = (my.drafts || []).filter(d => d.keep && d.zh && d.zh.trim()); if (!list.length){ toast('Chưa chọn từ nào để lưu.'); return; }
+    const r = addMyWords(list); my.drafts = null; my.input = ''; renderMy(); toast(`Đã lưu ${r.added} từ mới${r.had ? ', ' + r.had + ' từ có sẵn trong bài đã vào thẻ ôn' : ''}.`); },
+  phsave: el => { const w = my.pres && my.pres.words[+el.dataset.i]; if (w){ addMyWords([w]); renderMy(); } },
+  phsaveall: () => { if (my.pres && my.pres.words){ const r = addMyWords(my.pres.words); renderMy(); toast(`Đã lưu ${r.added + r.had} từ vào thẻ ôn.`); } },
+  mydel: el => { const zh = el.dataset.zh; S.my = (S.my || []).filter(m => m.zh !== zh); delete S.srs[zh]; save(); rebuildMy(); closeSheet(); route(); toast('Đã xóa.'); },
+  pronword: el => { const w = BYZH[el.dataset.zh]; closeSheet(); if (!w) return; pr.mode = 'word'; pr.item = w; pr.res = null; pr.recog = null; go('phat-am'); },
+  prmode: el => { pr.mode = el.dataset.v; pronNext(); renderPron(); },
+  prnext: () => { pronNext(); renderPron(); },
+  recstart: () => recStart(),
+  recstop: () => recStop(),
+  dstart: () => dictStart(),
+  dstop: () => { if (DICTCAP) DICTCAP.stop().then(dictFinish, dictFinish); },
   settings: () => settingsSheet(),
   closesheet: () => closeSheet(),
   reset1: () => { $('#resetbox').innerHTML = `<p>Xóa hết từ đã học, điểm và chuỗi ngày? Không thể hoàn tác.</p><div class="row2"><button class="btn danger-b" data-act="reset2">Xóa</button><button class="btn" data-act="closesheet">Hủy</button></div>`; },
@@ -2102,6 +3060,7 @@ document.addEventListener('keydown', e => {
 $('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(); });
 
 applySettings();
+rebuildMy();
 route();
 initCaps();
 
