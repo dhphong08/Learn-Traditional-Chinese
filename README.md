@@ -1,1 +1,22 @@
-# Learn-Traditional-Chinese
+# Học Phồn Thể 學
+
+App học tiếng Trung phồn thể (chuẩn Đài Loan) cho người Việt, từ con số 0 đến trình độ TOCFL B2.
+
+## Tính năng
+
+- 24 bài theo chủ đề sống ở Đài Loan (A1 → B2): từ vựng, ngữ pháp, mẫu câu
+- Hiển thị pinyin, chú âm (ㄅㄆㄇ) và âm Hán Việt, tô màu theo thanh điệu
+- Thẻ ghi nhớ với lặp lại ngắt quãng (SRS)
+- Trắc nghiệm: nghĩa, chữ Hán, nghe, thanh điệu, phiên âm, sắp xếp câu
+- Luyện viết tay trên ô 田字格
+- Tra cứu: chú âm, thanh điệu, bộ thủ, phồn/giản, bẫy Hán Việt, từ Đài Loan và Đại lục, câu sinh tồn
+- Phát âm bằng giọng đọc của trình duyệt (`zh-TW`)
+
+## Chạy app
+
+Chỉ là một file `index.html`, không cần cài đặt. Mở file bằng trình duyệt, hoặc xem bản online qua GitHub Pages.
+
+## Ghi chú
+
+- Tiến độ học được lưu trong trình duyệt (`localStorage`), nên mỗi máy có tiến độ riêng.
+- Gia sư AI và đồng bộ tiến độ giữa các máy chỉ hoạt động khi mở app trong Claude (claude.ai). Ngoài Claude, các phần còn lại vẫn dùng bình thường.
