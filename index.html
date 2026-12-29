@@ -97,6 +97,10 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .stat.warn b{color:var(--seal)}
 
 .sec{font-size:1.1rem;display:flex;align-items:center;gap:10px;margin-top:10px}
+.pos{display:inline-block;font-size:.7rem;font-weight:600;font-family:var(--body);line-height:1.5;padding:0 7px;border-radius:6px;background:var(--jade-soft);color:var(--jade);white-space:nowrap;vertical-align:middle}
+.pos.p-V,.pos.p-X{background:var(--seal-soft);color:var(--seal)}
+.pos.p-A{background:var(--ok-soft);color:var(--ok)}
+.chip small{opacity:.65;font-variant-numeric:tabular-nums}
 .sec.first{margin-top:0}
 .sec.small{font-size:.95rem;margin-top:4px;color:var(--muted);font-weight:600}
 .sec .num{font-family:var(--han);width:28px;height:28px;border-radius:50%;border:1.5px solid var(--seal);color:var(--seal);display:grid;place-items:center;font-size:.9rem;flex:none}
@@ -1475,8 +1479,9 @@ g:[{h:'呢: hỏi ngược lại “còn … thì sao?”', b:'Khi vừa nói v�
    {h:'Người + họ đứng trước danh xưng', b:'Ngược với tiếng Việt: anh Trần = <span class="zh">陳先生</span>, cô Lâm = <span class="zh">林小姐</span>, thầy/cô Trần = <span class="zh">陳老師</span>. <span class="zh">姓</span> chỉ đi với họ, <span class="zh">叫</span> đi với tên hoặc cả họ tên: <span class="zh">我姓陳，叫陳文安</span>.'},
    {h:'很 + tính từ, không dùng 是', b:'“Trà ngon” là <span class="zh">茶很好喝</span>, không nói 茶是好喝. Phủ định thay <span class="zh">很</span> bằng <span class="zh">不</span>: <span class="zh">咖啡不好喝</span>.'},
    {h:'們 chỉ dùng cho người', b:'<span class="zh">我們、你們、他們、老師們</span>. Đã có số đếm thì bỏ 們: <span class="zh">三個老師</span>, không nói 三個老師們.'},
+   {h:'Ký hiệu từ loại trong sách', b:'<b>N</b> danh từ, đại từ · <b>V</b> động từ hành động · <b>Vs</b> tính từ (好, 好喝) · <b>Vst</b> động từ chỉ trạng thái (是, 姓, 叫, 喜歡) · <b>Vaux</b> trợ động từ (要) · <b>Adv</b> phó từ (很, 不) · <b>Det</b> từ chỉ định (這, 哪) · <b>Ptc</b> trợ từ (嗎, 呢). App ghi bằng tên tiếng Việt.'},
    {h:'Dễ đọc sai trong buổi này', b:'<b>那 nà</b> (thanh 4) là “kia, đó”; <b>哪 nǎ</b> (thanh 3) là “nào”. Sai thanh là sai nghĩa.<br><b>老師 lǎo shī</b>: chữ 老 giữ giọng thấp, không lên như “láo”.<br><b>接 jiē</b>: vần là “iê” (gần “chiê”), không phải “ia” (chia).<br><b>你好, 小姐, 很好</b>: hai thanh 3 đi liền thì chữ đầu đọc thành thanh 2 (ní hǎo, xiáo jiě, hén hǎo).<br><b>這, 哪</b> còn nghe đọc là zhèi, něi. <span class="zh">臺灣</span> và <span class="zh">台灣</span> là một.'}],
-s:`請問，你是林小姐嗎？|qǐng wèn, nǐ shì lín xiǎo jiě ma?|Xin hỏi, chị là cô Lâm phải không?
+s:`請問，你是林小姐嗎？|qǐng wèn, nǐ shì lín xiǎo jiě ma?|Xin hỏi, bạn là cô Lâm phải không?
 是的，我姓林。|shì de, wǒ xìng lín.|Vâng, tôi họ Lâm.
 歡迎你們來台灣！|huān yíng nǐ men lái tái wān!|Chào mừng các bạn đến Đài Loan!
 這是陳先生，他是日本人。|zhè shì chén xiān shēng, tā shì rì běn rén.|Đây là anh Trần, anh ấy là người Nhật.
@@ -1488,6 +1493,268 @@ s:`請問，你是林小姐嗎？|qǐng wèn, nǐ shì lín xiǎo jiě ma?|Xin h
 我不喝咖啡，你呢？|wǒ bù hē kā fēi, nǐ ne?|Tôi không uống cà phê, còn bạn?
 那是什麼茶？|nà shì shén me chá?|Kia là trà gì?`}
 ];
+// ===== TỪ ĐIỂN BỔ SUNG =====
+// Từ xuất hiện trong câu, ngữ pháp, tra cứu nhưng không nằm trong danh sách từ của bài: chữ|pinyin|Hán Việt|nghĩa|loại
+const LEX_RAW = `林|lín|lâm|họ Lâm; rừng|NR
+陳|chén|trần|họ Trần|NR
+阮|ruǎn|nguyễn|họ Nguyễn|NR
+黎|lí|lê|họ Lê|NR
+范|fàn|phạm|họ Phạm|NR
+黃|huáng|hoàng|họ Hoàng, Huỳnh; màu vàng|NR
+潘|pān|phan|họ Phan|NR
+武|wǔ|vũ|họ Vũ, Võ; võ thuật|NR
+鄧|dèng|đặng|họ Đặng|NR
+裴|péi|bùi|họ Bùi|NR
+杜|dù|đỗ|họ Đỗ|NR
+胡|hú|hồ|họ Hồ|NR
+吳|wú|ngô|họ Ngô|NR
+楊|yáng|dương|họ Dương|NR
+陶|táo|đào|họ Đào; đồ gốm|NR
+王|wáng|vương|họ Vương; vua|NR
+李|lǐ|lý|họ Lý; quả mận|NR
+臺灣|tái wān|đài loan|Đài Loan (cách viết trang trọng của 台灣)|NR
+台北|tái běi|đài bắc|Đài Bắc|NR
+台中|tái zhōng|đài trung|Đài Trung|NR
+九份|jiǔ fèn|cửu phần|Cửu Phần (điểm du lịch gần Đài Bắc)|NR
+台|tái|đài|Đài (Loan); bục, sân khấu|N
+文|wén|văn|chữ viết, văn (trong tên: Văn)|N
+安|ān|an|bình an (trong tên: An)|A
+貴姓|guì xìng|quý tính|họ của ông/bà (hỏi lịch sự)|N
+家人|jiā rén|gia nhân|người nhà|N
+年輕人|nián qīng rén|niên khinh nhân|người trẻ|N
+年輕|nián qīng|niên khinh|trẻ|A
+自己|zì jǐ|tự kỷ|tự mình, bản thân|P
+這個|zhè ge|giá cá|cái này, … này|P
+那個|nà ge|na cá|cái kia, … kia|P
+這裡|zhè lǐ|giá lý|ở đây|P
+那裡|nà lǐ|na lý|ở kia, ở đó|P
+都|dōu|đô|đều|D
+太|tài|thái|quá|D
+最|zuì|tối|nhất|D
+又|yòu|hựu|lại; vừa … vừa …|D
+再|zài|tái|lại, lần nữa|D
+還|hái|hoàn|còn, vẫn|D
+先|xiān|tiên|trước, trước tiên|D
+就|jiù|tựu|thì, liền|D
+別|bié|biệt|đừng|D
+沒|méi|một|không, chưa|D
+不用|bú yòng|bất dụng|không cần|D
+一共|yí gòng|nhất cộng|tổng cộng|D
+一邊|yì biān|nhất biên|vừa … (vừa …) cùng lúc|D
+越來越|yuè lái yuè|việt lai việt|ngày càng|D
+比較|bǐ jiào|tỉ giảo|khá, tương đối; so sánh|D
+有點|yǒu diǎn|hữu điểm|hơi, có chút|D
+另外|lìng wài|lánh ngoại|riêng, ngoài ra|D
+好好|hǎo hǎo|hảo hảo|cho tử tế, cẩn thận|D
+會|huì|hội|biết (làm gì); sẽ|X
+能|néng|năng|có thể|X
+了|le|liễu|(trợ từ: đã, rồi)|T
+吧|ba|ba|(trợ từ: nhé, đi)|T
+得|de|đắc|(nối động từ với lời nhận xét)|T
+啊|a|a|(trợ từ cảm thán: à, nhỉ)|T
+來說|lái shuō|lai thuyết|(đối với …) mà nói|T
+雖然|suī rán|tuy nhiên|tuy, mặc dù|C
+但是|dàn shì|đãn thị|nhưng|C
+如果|rú guǒ|như quả|nếu|C
+因為|yīn wèi|nhân vị|bởi vì|C
+所以|suǒ yǐ|sở dĩ|cho nên|C
+由於|yóu yú|do ư|do, bởi vì (văn viết)|C
+因此|yīn cǐ|nhân thử|vì vậy (văn viết)|C
+不但|bú dàn|bất đãn|không những|C
+而且|ér qiě|nhi thả|mà còn, hơn nữa|C
+還是|hái shì|hoàn thị|hay là (câu hỏi lựa chọn)|C
+從|cóng|tòng|từ (nơi, lúc)|R
+把|bǎ|bả|(đưa tân ngữ lên trước động từ)|R
+對|duì|đối|đối với; đúng|R
+給|gěi|cấp|cho, đưa cho|R
+為了|wèi le|vị liễu|để, vì|R
+隨著|suí zhe|tùy trước|cùng với, theo đà|R
+每天|měi tiān|mỗi thiên|mỗi ngày|W
+下週|xià zhōu|hạ chu|tuần sau|W
+下星期|xià xīng qí|hạ tinh kỳ|tuần sau|W
+以後|yǐ hòu|dĩ hậu|sau khi; sau này|W
+新年|xīn nián|tân niên|năm mới|W
+時間|shí jiān|thời gian|thời gian|W
+時|shí|thời|lúc, giờ|W
+前|qián|tiền|trước|L
+後|hòu|hậu|sau|L
+下|xià|hạ|dưới; xuống; tiếp theo|L
+一些|yì xiē|nhất ta|một vài, một ít|S
+張|zhāng|trương|tờ, tấm (lượng từ cho vé, giấy, bàn)|M
+班|bān|ban|chuyến (xe, tàu); lớp; ca|M
+穿|chuān|xuyên|mặc, đi (giày)|V
+試穿|shì chuān|thí xuyên|mặc thử|V
+付|fù|phó|trả (tiền)|V
+算|suàn|toán|tính|V
+帶|dài|đới|mang theo|V
+放|fàng|phóng|đặt, thả; cho nghỉ|V
+放假|fàng jià|phóng giả|được nghỉ|V
+當|dāng|đương|làm (nghề gì)|V
+聊|liáo|liêu|trò chuyện|V
+聊天|liáo tiān|liêu thiên|trò chuyện|V
+拿|ná|nã|cầm, lấy|V
+抽|chōu|trừu|rút, bốc (số)|V
+到期|dào qí|đáo kỳ|hết hạn|V
+看到|kàn dào|khán đáo|nhìn thấy|V
+使用|shǐ yòng|sử dụng|sử dụng|V
+用|yòng|dụng|dùng|V
+讓|ràng|nhượng|khiến, để cho|V
+修|xiū|tu|học (môn, tín chỉ); sửa chữa|V
+上台|shàng tái|thượng đài|lên bục (thuyết trình)|V
+公布|gōng bù|công bố|công bố|V
+幫|bāng|bang|giúp|V
+加熱|jiā rè|gia nhiệt|hâm nóng|V
+繳費|jiǎo fèi|giảo phí|nộp phí, thanh toán hóa đơn|V
+內用|nèi yòng|nội dụng|dùng tại chỗ|V
+外帶|wài dài|ngoại đới|mang đi|V
+結帳|jié zhàng|kết trướng|tính tiền|V
+下車|xià chē|hạ xa|xuống xe|V
+換車|huàn chē|hoán xa|đổi xe, chuyển tàu|V
+不見|bú jiàn|bất kiến|mất, không thấy đâu|V
+沒電|méi diàn|một điện|hết pin|V
+打招呼|dǎ zhāo hū|đả chiêu hô|chào hỏi|V
+介紹|jiè shào|giới thiệu|giới thiệu|V
+自我介紹|zì wǒ jiè shào|tự ngã giới thiệu|tự giới thiệu|V
+做事|zuò shì|tố sự|làm việc|V
+告訴|gào sù|cáo tố|nói cho biết|V
+釋放|shì fàng|thích phóng|phóng thích|V
+謝|xiè|tạ|cảm ơn; họ Tạ|V
+開|kāi|khai|mở; lái (xe)|V
+起|qǐ|khởi|dậy, đứng lên|V
+跑|pǎo|bào|chạy|V
+動|dòng|động|động, cử động|V
+怕|pà|phạ|sợ|V
+愛|ài|ái|yêu|V
+飛|fēi|phi|bay|V
+罵|mà|mạ|mắng|V
+快|kuài|khoái|nhanh; sắp|A
+慢|màn|mạn|chậm|A
+高|gāo|cao|cao|A
+方便|fāng biàn|phương tiện|tiện lợi|A
+夠|gòu|cấu|đủ|A
+小辣|xiǎo là|tiểu lạt|cay ít|A
+正常|zhèng cháng|chính thường|bình thường|A
+緊急|jǐn jí|khẩn cấp|khẩn cấp|A
+小心|xiǎo xīn|tiểu tâm|cẩn thận|A
+認真|rèn zhēn|nhận chân|chăm chỉ, nghiêm túc|A
+熱鬧|rè nào|nhiệt náo|náo nhiệt|A
+痛苦|tòng kǔ|thống khổ|đau khổ|A
+明|míng|minh|sáng|A
+紅|hóng|hồng|đỏ|A
+黑|hēi|hắc|đen|A
+鮮|xiān|tiên|tươi|A
+忙|máng|mang|bận|A
+長|cháng|trường|dài|A
+聽不懂|tīng bù dǒng|thính bất đổng|nghe không hiểu|E
+救命|jiù mìng|cứu mệnh|cứu với!|E
+怎麼走|zěn me zǒu|chẩm ma tẩu|đi thế nào (hỏi đường)|E
+糖|táng|đường|đường, kẹo|N
+冰|bīng|băng|đá, băng|N
+冰塊|bīng kuài|băng khối|đá viên|N
+甜度|tián dù|điềm độ|độ ngọt|N
+全糖|quán táng|toàn đường|đủ đường (100%)|N
+少糖|shǎo táng|thiểu đường|ít đường (~70%)|N
+半糖|bàn táng|bán đường|nửa đường (50%)|N
+微糖|wéi táng|vi đường|rất ít đường (~30%)|N
+無糖|wú táng|vô đường|không đường|N
+正常冰|zhèng cháng bīng|chính thường băng|đá bình thường|N
+少冰|shǎo bīng|thiểu băng|ít đá|N
+微冰|wéi bīng|vi băng|rất ít đá|N
+去冰|qù bīng|khứ băng|không đá|N
+珍奶|zhēn nǎi|trân nãi|trà sữa trân châu (nói tắt)|N
+大杯|dà bēi|đại bôi|ly lớn|N
+中杯|zhōng bēi|trung bôi|ly vừa|N
+香菜|xiāng cài|hương thái|rau mùi|N
+菜單|cài dān|thái đơn|thực đơn|N
+飲料|yǐn liào|ẩm liệu|đồ uống|N
+飲料店|yǐn liào diàn|ẩm liệu điếm|quán nước, quán trà sữa|N
+店|diàn|điếm|cửa hàng, quán|N
+載具|zài jù|tải cụ|mã lưu hóa đơn điện tử|N
+錢包|qián bāo|tiền bao|ví tiền|N
+車|chē|xa|xe|N
+垃圾車|lè sè chē|lạp ngập xa|xe rác|N
+救護車|jiù hù chē|cứu hộ xa|xe cứu thương|N
+馬路|mǎ lù|mã lộ|đường lớn|N
+路|lù|lộ|đường|N
+地方|dì fāng|địa phương|nơi, chỗ|N
+方向|fāng xiàng|phương hướng|phương hướng|N
+交通|jiāo tōng|giao thông|giao thông|N
+國外|guó wài|quốc ngoại|nước ngoài|N
+假|jià|giả|kỳ nghỉ|N
+颱風假|tái fēng jià|đài phong giả|ngày nghỉ bão|N
+氣象|qì xiàng|khí tượng|khí tượng|N
+電|diàn|điện|điện|N
+生活|shēng huó|sinh hoạt|cuộc sống|N
+節日|jié rì|tiết nhật|ngày lễ|N
+日期|rì qí|nhật kỳ|ngày tháng|N
+截止日期|jié zhǐ rì qí|tiệt chỉ nhật kỳ|hạn chót|N
+全球|quán qiú|toàn cầu|toàn cầu|N
+數字|shù zì|số tự|chữ số, con số|N
+手續|shǒu xù|thủ tục|thủ tục|N
+學術|xué shù|học thuật|học thuật|N
+成語|chéng yǔ|thành ngữ|thành ngữ|N
+情況|qíng kuàng|tình huống|tình hình, tình huống|N
+意思|yì si|ý tứ|ý nghĩa|N
+經理|jīng lǐ|kinh lý|quản lý, giám đốc|N
+語言|yǔ yán|ngữ ngôn|ngôn ngữ|N
+命運|mìng yùn|mệnh vận|số phận|N
+影片|yǐng piàn|ảnh phiến|video|N
+軟體|ruǎn tǐ|nhuyễn thể|phần mềm|N
+品質|pǐn zhí|phẩm chất|chất lượng|N
+鳳梨|fèng lí|phụng lê|quả dứa|N
+馬鈴薯|mǎ líng shǔ|mã linh thự|khoai tây|N
+優格|yōu gé|ưu cách|sữa chua|N
+泡麵|pào miàn|bào miến|mì gói|N
+麵|miàn|miến|mì|N
+魚|yú|ngư|cá|N
+雞|jī|kê|gà|N
+馬|mǎ|mã|ngựa|N
+河|hé|hà|sông|N
+川|chuān|xuyên|sông|N
+灣|wān|loan|vịnh|N
+雪|xuě|tuyết|tuyết|N
+地|dì|địa|đất|N
+手|shǒu|thủ|tay|N
+頭|tóu|đầu|đầu|N
+體|tǐ|thể|cơ thể|N
+病|bìng|bệnh|bệnh|N
+醫|yī|y|y, chữa bệnh|N
+神|shén|thần|thần|N
+媽|mā|ma|mẹ|N
+哥|gē|ca|anh trai|N
+朋|péng|bằng|bạn (dùng trong 朋友)|N
+褲子|kù zi|khố tử|quần|N
+褲|kù|khố|quần (thường nói 褲子)|N
+輪|lún|luân|bánh xe|N
+鐵|tiě|thiết|sắt|N
+麻|má|ma|cây gai; tê|N
+語|yǔ|ngữ|ngôn ngữ, lời nói|N
+事|shì|sự|việc|N
+興|xìng|hứng|hứng thú (dùng trong 高興, 興趣)|N
+華|huá|hoa|Trung Hoa; hoa lệ|N
+日|rì|nhật|ngày; mặt trời|N
+星期天|xīng qí tiān|tinh kỳ thiên|Chủ nhật|W
+星期日|xīng qí rì|tinh kỳ nhật|Chủ nhật|W
+中|zhōng|trung|giữa, trong|L
+見|jiàn|kiến|gặp, nhìn thấy|V`;
+const POSL = {N:'Danh từ',V:'Động từ',A:'Tính từ',X:'Trợ động từ',D:'Phó từ',P:'Đại từ',Q:'Từ để hỏi',S:'Số từ',M:'Lượng từ',T:'Trợ từ',C:'Liên từ',R:'Giới từ',W:'Thời gian',L:'Vị trí',NR:'Tên riêng',E:'Câu nói',I:'Thành ngữ'};
+// Từ loại của từ trong bài; từ không liệt kê là danh từ, riêng Bài 24 là thành ngữ
+const POS_RAW = {
+E:'你好 早安 謝謝 不客氣 對不起 沒關係 再見 請問 晚安 不好意思 歡迎 好久不見 是的 恭喜發財',
+P:'您 我 你 他 她 我們 他們 你們 大家 這 那 每',
+Q:'哪 什麼 幾 多少 怎麼 多久 什麼時候 哪裡 哪國',
+T:'嗎 呢 的 們',
+S:'一 二 三 四 五 六 七 八 九 十 百 千 萬 兩 零 第 些 半 一點',
+M:'個 次 口 歲 杯 碗 件 塊 元 點 分 號 度',
+W:'今天 明天 昨天 現在 早上 晚上 小時 時候 下午 中午 下個星期 天 年 月 星期 週末 春天 夏天 秋天 冬天',
+D:'不 很 也 常常 有時候 已經 一起',
+C:'和', R:'比 離 往 在 根據', X:'要 想 可以 可能 應該 需要',
+L:'左 右 前面 後面 旁邊 裡面 外面 對面 上面 下面 中間 附近 東 西 南 北',
+NR:'越南 台灣 日本 美國',
+A:'好 早 多 少 好吃 好喝 餓 渴 飽 辣 甜 貴 便宜 大 小 遠 近 難 容易 壞 乾淨 有空 熱 冷 濕 涼快 舒服 痛 頭痛 過敏 高興 開心 難過 生氣 緊張 累 無聊 快樂 幸福 失望 興奮 寂寞 感動 吉利 民主',
+V:'請 是 叫 姓 接 認識 做 住 來自 有 沒有 結婚 吃 喝 點菜 買 賣 刷卡 試 找 去 來 走 坐 騎 開車 換 到 上課 下課 考試 學 懂 說 問 回答 寫 讀 練習 租 洗澡 打掃 喜歡 看 聽 唱歌 運動 打球 游泳 旅行 玩 跳舞 畫畫 下雨 生病 感冒 發燒 咳嗽 掛號 休息 受傷 拉肚子 打 充電 傳 加 下載 上網 回 登入 安裝 轉 直走 過 工作 打工 面試 加班 請假 負責 排班 上班 下班 辭職 害怕 擔心 放心 想家 覺得 後悔 感謝 哭 笑 旅遊 訂 拍照 爬山 推薦 環島 排隊 過年 拜拜 習慣 烤肉 祝 放鞭炮 團圓 慶祝 開戶 存錢 領錢 匯款 申請 填 簽名 辦 影印 延長 發展 影響 增加 減少 選舉 報導 老化 保護 污染 節省 浪費 分類 資源回收 回收 暖化 研究 報告 討論 分析 畢業 參考 引用 截止 請教'
+};
+
 // ===== TIỆN ÍCH =====
 const $ = (s, r=document) => r.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1514,10 +1781,20 @@ CLASS.forEach(u => {
 });
 const ALLU = [...CLASS, ...UNITS]; // buổi học ở lớp được ưu tiên trước lộ trình
 const uName = u => (u.cls ? 'Buổi ' : 'Bài ') + u.n;
+// ===== TỪ ĐIỂN: tra mọi từ, phân theo từ loại =====
+const POSOF = {}; for (const k in POS_RAW) POS_RAW[k].split(' ').forEach(z => POSOF[z] = k);
+ALL.forEach(w => { w.pos = w.u === 'u24' ? 'I' : (POSOF[w.zh] || 'N'); });
+UBY.lex = {id:'lex', n:'', lv:'Từ điển', t:'Từ điển', zh:'詞典', words:[], sents:[], g:[]};
+const LEX = {};
+LEX_RAW.split('\n').forEach(l => { const [zh,py,hv,vi,pos] = l.split('|'); LEX[zh] = {zh,py,hv,vi,pos,u:'lex'}; });
+const look = zh => BYZH[zh] || LEX[zh] || null;
+const lexAll = () => [...ALL, ...Object.values(LEX).filter(w => !BYZH[w.zh])];
+const posTag = w => w && POSL[w.pos] ? `<span class="pos p-${w.pos}">${POSL[w.pos]}</span>` : '';
+
 const lines = (s, n) => s.trim().split('\n').map(l => l.split('|'));
 
 // ===== TRẠNG THÁI =====
-const DEFAULT = {v:1, t:0, srs:{}, wr:{}, my:[], day:{}, phon:0, goal:null, units:{}, streak:{n:0,last:''}, reviews:0, set:{py:true, zy:true, hv:true, color:true, rate:0.85, wmode:'trace'}};
+const DEFAULT = {v:1, t:0, srs:{}, wr:{}, my:[], lx:{}, day:{}, phon:0, goal:null, units:{}, streak:{n:0,last:''}, reviews:0, set:{py:true, zy:true, hv:true, color:true, rate:0.85, wmode:'trace'}};
 let S = load();
 function load(){
   let s = null;
@@ -1672,10 +1949,29 @@ function segDisplay(zh){
   return out;
 }
 function hintFor(x){
-  const w = BYZH[x];
-  if (w) return `<b class="han">${esc(w.zh)}</b> <span class="py">${pyHTML(w.py)}</span> · <span class="hv">${esc(w.hv)}</span> · ${esc(w.vi)}`;
-  const parts = [...x].map(c => BYZH[c]).filter(Boolean);
-  return parts.length ? parts.map(w => `<b class="han">${esc(w.zh)}</b> ${esc(w.vi)}`).join(' · ') : `<b class="han">${esc(x)}</b> <span class="muted">chưa có trong từ điển của app</span>`;
+  const w = look(x);
+  if (w) return `<b class="han">${esc(w.zh)}</b> <span class="py">${pyHTML(w.py)}</span> · <span class="hv">${esc(w.hv)}</span> · ${esc(w.vi)} ${posTag(w)}`;
+  return `<b class="han">${esc(x)}</b> ${lexBusy === x ? '<span class="muted">AI đang tra…</span>' : SAMPLE ? `<button class="linkb" data-act="lexai" data-w="${esc(x)}">Từ mới, tra bằng AI</button>` : '<span class="muted">Từ mới. Mở app trong Claude để tra bằng AI.</span>'}`;
+}
+let lexBusy = '';
+// Tra bằng AI rồi lưu vào từ điển (đồng bộ theo tài khoản), lần sau không phải tra lại
+async function lexLookup(q){
+  lexBusy = q;
+  try {
+    const j = await askJSON(`Tra từ điển cho người Việt học tiếng Trung ở Đài Loan: """${q}"""
+Nếu đây là chữ Hán, trả về đúng một phần tử có "zh" là chính từ đó (đổi sang phồn thể nếu cần). Nếu là tiếng Việt hoặc pinyin, trả về tối đa 3 từ tiếng Trung phù hợp nhất.
+Chỉ trả về JSON dạng {"words":[...]}, không viết gì khác.
+${WORD_SPEC}`);
+    const ws = (j.words || []).filter(w => w && w.zh && w.py && w.vi).slice(0, 3);
+    if (!ws.length) throw {code:'parse'};
+    S.lx = S.lx || {};
+    ws.forEach(w => { const m = {py:String(w.py), hv:String(w.hv||'').toLowerCase(), vi:String(w.vi), pos:POSL[w.pos] ? w.pos : '', ex:w.ex && w.ex.zh ? {zh:String(w.ex.zh), py:String(w.ex.py||''), vi:String(w.ex.vi||'')} : null, note:String(w.note||'')};
+      S.lx[String(w.zh).trim()] = m; });
+    if (CJK.test(q) && !look(q) && !S.lx[q] && ws.length === 1) S.lx[q] = S.lx[String(ws[0].zh).trim()];
+    save(); rebuildMy();
+    return ws.map(w => String(w.zh).trim());
+  } catch(e){ toast(myErr(e)); return null; }
+  finally { lexBusy = ''; }
 }
 function readings(w, opts={}){
   const out = [];
@@ -1776,14 +2072,14 @@ let unitTab = 'tu';
 function wordRow(w){
   return `<div class="word" data-act="word" data-zh="${esc(w.zh)}" role="button" tabindex="0">
     <span class="han big">${hanHTML(w)}</span>
-    <span class="wmid">${readings(w)}<span class="vi">${esc(w.vi)}</span></span>
+    <span class="wmid">${readings(w)}<span class="vi">${esc(w.vi)} ${posTag(w)}</span></span>
     ${S.set.hv ? `<span class="hv">${esc(w.hv)}</span>` : ''}
     ${spk(w.zh)}
   </div>`;
 }
 function sentRow(s){
   return `<div class="sent">
-    <div class="sent-top"><span class="han rb">${S.set.py ? rubyHTML(s.zh, s.py) : esc(s.zh)}</span>${spk(s.zh)}</div>
+    <div class="sent-top"><span class="han rb">${rubyHTML(s.zh, s.py, segDisplay(s.zh), S.set.py)}</span>${spk(s.zh)}</div>
     ${S.set.zy ? `<div class="zy">${esc(pyToZhuyin(s.py))}</div>` : ''}
     <div class="vi">${esc(s.vi)}</div>
   </div>`;
@@ -1821,7 +2117,8 @@ function renderUnit(u){
 function openSheet(html){ const s = $('#sheet'); $('#sheet .sheet-body').innerHTML = html; s.hidden = false; requestAnimationFrame(()=>s.classList.add('open')); }
 function closeSheet(){ const s = $('#sheet'); s.classList.remove('open'); setTimeout(()=>{ s.hidden = true; }, 200); }
 function wordSheet(zh){
-  const w = BYZH[zh]; if (!w) return;
+  const w = look(zh);
+  if (!w){ openSheet(`<div class="wd"><div class="han huge">${esc(zh)}</div><div class="seg-hint">${hintFor(zh)}</div></div>`); say(zh); return; }
   const c = S.srs[zh]; const u = UBY[w.u];
   openSheet(`<div class="wd">
     <div class="han huge">${hanHTML(w)}</div>
@@ -1829,7 +2126,8 @@ function wordSheet(zh){
     <dl class="kv">
       <dt>Hán Việt</dt><dd class="hvbig">${esc(w.hv)}</dd>
       <dt>Nghĩa</dt><dd>${esc(w.vi)}</dd>
-      <dt>Nguồn</dt><dd>${u.id === 'my' ? 'Từ của tôi' : uName(u) + ' · ' + esc(u.t)}</dd>
+      ${POSL[w.pos] ? `<dt>Từ loại</dt><dd>${posTag(w)}</dd>` : ''}
+      <dt>Nguồn</dt><dd>${u.id === 'my' ? 'Từ của tôi' : u.id === 'lex' ? 'Từ điển của app' : uName(u) + ' · ' + esc(u.t)}</dd>
       <dt>Ôn tập</dt><dd>${c ? (c.r > 0 ? 'Ôn lại sau ' + (c.d > Date.now() ? Math.max(1, Math.round((c.d-Date.now())/DAY)) + ' ngày' : 'hôm nay') : 'Đang học') : 'Chưa học'}</dd>
     </dl>
     ${w.ex && w.ex.zh ? `<div class="ex"><span class="han">${esc(w.ex.zh)}</span>${spk(w.ex.zh)}<div class="py">${esc(w.ex.py || '')}</div><div>${esc(w.ex.vi || '')}</div></div>` : ''}
@@ -1838,6 +2136,7 @@ function wordSheet(zh){
       <button class="btn primary" data-act="say" data-t="${esc(w.zh)}">${ICON.spk} Nghe</button>
       <button class="btn" data-act="pronword" data-zh="${esc(w.zh)}">Luyện phát âm</button>
       <button class="btn" data-act="askword" data-zh="${esc(w.zh)}">Hỏi gia sư về từ này</button>
+      ${w.u === 'lex' ? `<button class="btn" data-act="lexadd" data-zh="${esc(w.zh)}">Thêm vào thẻ ôn</button>` : ''}
       ${w.u === 'my' ? `<button class="btn ghost" data-act="mydel" data-zh="${esc(w.zh)}">Xóa khỏi từ của tôi</button>` : ''}
     </div>
   </div>`);
@@ -1959,7 +2258,7 @@ function sentPoolFor(src){
 }
 // tách câu thành cụm từ để sắp xếp
 const EXTRA = ['不好意思','一共','便利商店','每天','這裡','一些','很','了','嗎','吧','的','也','都','又','就','哪國','報導','物價','產業','生活','使用','大家','練習','排隊','上台','聊天','新年','快樂','下週','怎麼走'];
-const DICT = new Set([...ALL.map(w => w.zh), ...EXTRA]);
+const DICT = new Set([...ALL.map(w => w.zh), ...EXTRA, ...Object.keys(LEX)]);
 function segment(zh){
   const s = [...zh.replace(/[，。！？、；：「」\s]/g,'')]; const out = [];
   for (let i = 0; i < s.length;){
@@ -2206,8 +2505,8 @@ function tutorStart(){
 }
 
 // ===== TRA CỨU =====
-let refTab = 'chu-am', searchQ = '';
-const REFTABS = [['chu-am','Chú âm'],['thanh','Thanh điệu'],['bo-thu','Bộ thủ'],['phon-gian','Phồn – Giản'],['bay','Bẫy Hán Việt'],['dai-loan','Đài Loan – Đại lục'],['sinh-ton','Sinh tồn'],['tim','Tìm từ']];
+let refTab = 'tim', searchQ = '';
+const REFTABS = [['tim','Từ điển'],['chu-am','Chú âm'],['thanh','Thanh điệu'],['bo-thu','Bộ thủ'],['phon-gian','Phồn – Giản'],['bay','Bẫy Hán Việt'],['dai-loan','Đài Loan – Đại lục'],['sinh-ton','Sinh tồn']];
 function toneSVG(n){
   const pts = {1:[[0,1],[1,1]], 2:[[0,2.6],[1,1]], 3:[[0,2.6],[0.45,4],[1,2.2]], 4:[[0,1],[1,4]], 5:[[0.4,3],[0.6,3]]}[n];
   const P = pts.map(([x,y]) => `${8 + x*84},${4 + (y-1)*14}`).join(' ');
@@ -2249,7 +2548,7 @@ function renderRef(tab){
     body = `<div class="card emergency"><b>Số khẩn cấp ở Đài Loan</b><span><b class="num">110</b> Cảnh sát</span><span><b class="num">119</b> Cứu hỏa, cứu thương</span></div>` +
       SURVIVAL.map(g => `<h2 class="sec small">${esc(g.t)} <span class="han muted">${g.zh}</span></h2>` + lines(g.p).map(([zh,py,vi]) => sentRow({zh,py,vi})).join('')).join('');
   } else {
-    body = `<label class="sr" for="sq">Tìm từ</label><input id="sq" class="inp" placeholder="Gõ tiếng Việt, Hán Việt, pinyin hoặc chữ Hán" value="${esc(searchQ)}" autocomplete="off"><div id="sres" class="list"></div>`;
+    body = `<label class="sr" for="sq">Tìm từ</label><input id="sq" class="inp" placeholder="Gõ tiếng Việt, Hán Việt, pinyin hoặc chữ Hán" value="${esc(searchQ)}" autocomplete="off"><div class="chips">${[['','Tất cả'],...Object.entries(POSL)].map(([v,l]) => `<button class="chip sm ${lexCat===v?'on':''}" data-act="lexcat" data-v="${v}">${l} <small>${v ? lexAll().filter(w => w.pos === v).length : lexAll().length}</small></button>`).join('')}</div><div id="sres" class="stack"></div>`;
   }
   view.innerHTML = `<h1 class="ptitle">Tra cứu</h1>
   <div class="chips scroll">${REFTABS.map(([v,l]) => `<a class="chip ${refTab===v?'on':''}" href="#tra-cuu-${v}">${l}</a>`).join('')}</div>${body}`;
@@ -2263,11 +2562,14 @@ function renderRef(tab){
   }
 }
 function norm(s){ return stripTones(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'d').toLowerCase().replace(/\s+/g,' ').trim(); }
+let lexCat = '';
 function searchWords(q){
-  const n = norm(q); if (!n) return `<p class="muted">Có ${ALL.length} từ trong app.</p>`;
-  const nn = n.replace(/\s/g,'');
-  const res = ALL.filter(w => w.zh.includes(q.trim()) || norm(w.vi).includes(n) || norm(w.hv).includes(n) || norm(w.py).replace(/\s/g,'').includes(nn)).slice(0, 40);
-  return res.length ? res.map(wordRow).join('') : `<p class="muted">Không tìm thấy. Hãy hỏi Gia sư AI về từ này.</p>`;
+  const n = norm(q), nn = n.replace(/\s/g,''), raw = q.trim(), MAX = lexCat ? 500 : 60;
+  let res = lexAll().filter(w => !lexCat || w.pos === lexCat);
+  if (raw) res = res.filter(w => w.zh.includes(raw) || (n && (norm(w.vi).includes(n) || norm(w.hv).includes(n) || norm(w.py).replace(/\s/g,'').includes(nn))));
+  if (raw) res.sort((a,b) => (b.zh === raw) - (a.zh === raw) || a.zh.length - b.zh.length);
+  const ai = raw && !look(raw) ? (SAMPLE ? `<button class="btn wide" data-act="lexai" data-w="${esc(raw)}">Tra “${esc(raw)}” bằng AI</button>` : '<p class="muted">Mở app trong Claude để tra từ chưa có bằng AI.</p>') : '';
+  return `<p class="muted small">${res.length} từ${res.length > MAX ? `, đang hiện ${MAX} từ đầu` : ''}</p>` + (res.length ? `<div class="list">${res.slice(0, MAX).map(wordRow).join('')}</div>` : '') + ai;
 }
 
 // ===== CÀI ĐẶT =====
@@ -2523,9 +2825,10 @@ function rebuildMy(){
   for (let i = ALL.length - 1; i >= 0; i--) if (ALL[i].u === 'my') ALL.splice(i, 1);
   for (const k of Object.keys(BYZH)) if (BYZH[k].u === 'my') delete BYZH[k];
   MY.words = []; MY.sents = [];
+  Object.entries(S.lx || {}).forEach(([zh, m]) => { if (!LEX[zh] && m) LEX[zh] = {zh, py:m.py||'', hv:m.hv||'', vi:m.vi||'', pos:m.pos||'', ex:m.ex||null, note:m.note||'', u:'lex'}; if (LEX[zh]) DICT.add(zh); });
   (S.my || []).forEach(m => {
     if (!m || !m.zh || BYZH[m.zh]) return;
-    const w = {zh:m.zh, py:m.py || '', hv:m.hv || '', vi:m.vi || '', u:'my', ex:m.ex || null, note:m.note || ''};
+    const w = {zh:m.zh, py:m.py || '', hv:m.hv || '', vi:m.vi || '', pos:m.pos || (LEX[m.zh] && LEX[m.zh].pos) || '', u:'my', ex:m.ex || null, note:m.note || ''};
     ALL.push(w); BYZH[w.zh] = w; MY.words.push(w); DICT.add(w.zh);
     if (m.ex && m.ex.zh && m.ex.vi) MY.sents.push({zh:m.ex.zh, py:m.ex.py || '', vi:m.ex.vi});
   });
@@ -2538,7 +2841,7 @@ function addMyWords(list){
     const exists = BYZH[zh];
     if (exists && exists.u !== 'my') had++;
     else if (!S.my.some(m => m.zh === zh)){
-      S.my.push({zh, py: String(raw.py || '').trim(), hv: String(raw.hv || '').trim().toLowerCase(), vi: String(raw.vi || '').trim(),
+      S.my.push({zh, py: String(raw.py || '').trim(), hv: String(raw.hv || '').trim().toLowerCase(), vi: String(raw.vi || '').trim(), pos: POSL[raw.pos] ? raw.pos : '',
         ex: raw.ex && raw.ex.zh ? {zh:String(raw.ex.zh), py:String(raw.ex.py || ''), vi:String(raw.ex.vi || '')} : null, note: String(raw.note || ''), t: Date.now()});
       added++;
     }
@@ -2554,7 +2857,7 @@ async function askJSON(prompt, opts = {}){
   if (!m) throw {code:'parse'};
   return JSON.parse(m[0]);
 }
-const WORD_SPEC = `Mỗi phần tử của "words" là: {"zh":"chữ phồn thể theo cách dùng ở Đài Loan","py":"pinyin có dấu thanh, mỗi âm tiết cách nhau một dấu cách, số âm tiết bằng số chữ, đọc theo chuẩn Đài Loan (ví dụ 垃圾 lè sè, 星期 xīng qí)","hv":"âm Hán Việt viết thường, mỗi âm cách nhau một dấu cách, số âm bằng số chữ","vi":"nghĩa tiếng Việt ngắn gọn","ex":{"zh":"một câu ví dụ ngắn, tự nhiên trong đời sống ở Đài Loan, chữ phồn thể","py":"pinyin của câu ví dụ","vi":"nghĩa tiếng Việt của câu ví dụ"},"note":"một câu tiếng Việt: dùng khi nào, hay gặp ở đâu ở Đài Loan"}`;
+const WORD_SPEC = `Mỗi phần tử của "words" là: {"zh":"chữ phồn thể theo cách dùng ở Đài Loan","py":"pinyin có dấu thanh, mỗi âm tiết cách nhau một dấu cách, số âm tiết bằng số chữ, đọc theo chuẩn Đài Loan (ví dụ 垃圾 lè sè, 星期 xīng qí)","hv":"âm Hán Việt viết thường, mỗi âm cách nhau một dấu cách, số âm bằng số chữ","vi":"nghĩa tiếng Việt ngắn gọn","pos":"mã từ loại, đúng một trong: ${Object.entries(POSL).map(([k,v]) => k + '=' + v).join(', ')}","ex":{"zh":"một câu ví dụ ngắn, tự nhiên trong đời sống ở Đài Loan, chữ phồn thể","py":"pinyin của câu ví dụ","vi":"nghĩa tiếng Việt của câu ví dụ"},"note":"một câu tiếng Việt: dùng khi nào, hay gặp ở đâu ở Đài Loan"}`;
 let my = {tab:'add', input:'', busy:false, drafts:null, err:'', q:'', photo:null, pbusy:false, pres:null, perr:''};
 function myErr(e){
   if (e && e.code === 'not_granted'){ SAMPLE = null; return 'Bạn chưa cho phép app hỏi Claude.'; }
@@ -3074,7 +3377,7 @@ const ACT = {
   tscen: el => { if (tutor.busy) return; tutor.scen = el.dataset.v; tutorStart(); },
   tstart: () => tutorStart(),
   tstop: () => { if (tutor.ctrl) tutor.ctrl.abort(); },
-  askword: el => { closeSheet(); const w = BYZH[el.dataset.zh]; tutor.scen = 'ask'; tutor.msgs = []; go('gia-su'); setTimeout(() => tutorSend(`Giải thích giúp tôi từ ${w.zh} (${w.py}, Hán Việt: ${w.hv}): nghĩa, cách dùng ở Đài Loan, 2 câu ví dụ, và cách nhớ chữ.`), 50); },
+  askword: el => { closeSheet(); const w = look(el.dataset.zh); tutor.scen = 'ask'; tutor.msgs = []; go('gia-su'); setTimeout(() => tutorSend(`Giải thích giúp tôi từ ${w.zh} (${w.py}, Hán Việt: ${w.hv}): nghĩa, cách dùng ở Đài Loan, 2 câu ví dụ, và cách nhớ chữ.`), 50); },
   uwrite: el => { const u = UBY[el.dataset.u]; startHand(u.id, S.set.wmode || 'trace'); },
   wtab: el => { wTab = el.dataset.v; renderWriteHome(); },
   wsrc: el => { wSrc = el.dataset.v; renderWriteHome(); },
@@ -3093,7 +3396,15 @@ const ACT = {
   sai: () => sentAI(),
   snext: () => { const s = session; s.i++; s.checked = false; s.input = ''; s.hint = false; s.ai = null; s.played = false; renderSentW(); },
   sagain: () => { const back = session.back; startSentW(wSrc, sMode); if (session) session.back = back; },
-  seghint: el => { const q = session && session.qs && session.qs[session.i]; if (!q) return; q.hint = el.dataset.w; say(el.dataset.w); renderQuiz(); },
+  lexai: async el => { const w = el.dataset.w, inSheet = !!el.closest('#sheet'), q = session && session.qs && session.qs[session.i];
+    if (lexBusy) return; el.textContent = 'AI đang tra…'; el.disabled = true;
+    const r = await lexLookup(w);
+    if (inSheet){ if (!$('#sheet').hidden) wordSheet(r && !look(w) ? r[0] : w); }
+    else if (q && session && session.qs && session.qs[session.i] === q) renderQuiz();
+    else if ($('#sres')) $('#sres').innerHTML = searchWords(searchQ); },
+  lexadd: el => { const w = look(el.dataset.zh); if (!w) return; addMyWords([w]); closeSheet(); toast(`Đã thêm ${w.zh} vào thẻ ôn.`); },
+  lexcat: el => { lexCat = el.dataset.v; renderRef('tim'); },
+  seghint: el => { const q = session && session.qs && session.qs[session.i]; if (!q){ wordSheet(el.dataset.w); return; } q.hint = el.dataset.w; say(el.dataset.w); renderQuiz(); },
   utrans: el => { const u = UBY[el.dataset.u]; startQuiz(u.id, 'trans', {title:'Dịch câu · ' + uName(u)}); },
   today: el => runToday(+el.dataset.i),
   goaledit: () => { goalEdit = {draft: Object.assign({aim:'song', min:15, lv:'L2', date:''}, S.goal || {})}; renderHome(); },
@@ -3112,7 +3423,7 @@ const ACT = {
   phsave: el => { const w = my.pres && my.pres.words[+el.dataset.i]; if (w){ addMyWords([w]); renderMy(); } },
   phsaveall: () => { if (my.pres && my.pres.words){ const r = addMyWords(my.pres.words); renderMy(); toast(`Đã lưu ${r.added + r.had} từ vào thẻ ôn.`); } },
   mydel: el => { const zh = el.dataset.zh; S.my = (S.my || []).filter(m => m.zh !== zh); delete S.srs[zh]; save(); rebuildMy(); closeSheet(); route(); toast('Đã xóa.'); },
-  pronword: el => { const w = BYZH[el.dataset.zh]; closeSheet(); if (!w) return; pr.mode = 'word'; pr.item = w; pr.res = null; pr.recog = null; go('phat-am'); },
+  pronword: el => { const w = look(el.dataset.zh); closeSheet(); if (!w) return; pr.mode = 'word'; pr.item = w; pr.res = null; pr.recog = null; go('phat-am'); },
   prmode: el => { pr.mode = el.dataset.v; pronNext(); renderPron(); },
   prnext: () => { pronNext(); renderPron(); },
   recstart: () => recStart(),

@@ -13,6 +13,7 @@ App học tiếng Trung phồn thể (chuẩn Đài Loan) cho người Việt, t
 - Từ của tôi: tự thêm từ gặp ngoài đời vào thẻ ôn
 - Đặt mục tiêu học: số phút mỗi ngày, trình độ muốn đạt và hạn hoàn thành
 - Luyện viết tay trên ô 田字格
+- Từ điển: mọi từ trong app đều tra được, lọc theo từ loại; từ lạ thì tra bằng AI và tự lưu lại
 - Tra cứu: chú âm, thanh điệu, bộ thủ, phồn/giản, bẫy Hán Việt, từ Đài Loan và Đại lục, câu sinh tồn
 - Phát âm bằng giọng đọc của trình duyệt (`zh-TW`)
 
