@@ -612,7 +612,7 @@ w:`吃|chī|ngật|ăn
 好吃|hǎo chī|hảo ngật|ngon
 餓|è|ngạ|đói
 菜|cài|thái|món ăn, rau
-要|yào|yếu|muốn, cần, lấy
+要|yào|yếu|muốn, cần, phải, lấy
 想|xiǎng|tưởng|muốn, nghĩ, nhớ
 辣|là|lạt|cay
 甜|tián|điềm|ngọt
@@ -1422,6 +1422,71 @@ for (const u of UNITS){
   if (EXTRA_S[u.id]) u.s += '\n' + EXTRA_S[u.id];
 }
 
+// ===== TỪ VỰNG THEO BUỔI HỌC Ở LỚP (當代中文課程 1) =====
+// Từ đã có trong 24 bài: chỉ ghi chữ. Từ mới: chữ|pinyin|Hán Việt|nghĩa
+const CLASS = [
+{id:'l1', no:1, lv:'當代中文課程 1', t:'Chào đón, giới thiệu, mời trà', zh:'歡迎・請喝茶',
+w:`你
+來
+是
+小姐|xiǎo jiě|tiểu thư|cô, chị (gọi lịch sự phụ nữ trẻ)
+嗎
+接|jiē|tiếp|đón (ai đó); nhận, nghe (điện thoại)
+我們
+我
+這
+先生
+好
+姓
+叫
+你們|nǐ men|nhĩ môn|các bạn, các anh chị
+台灣
+歡迎
+請問
+是的|shì de|thị đích|vâng, đúng vậy
+謝謝
+不客氣
+你好
+請
+喝
+茶
+很
+好喝|hǎo hē|hảo hát|(uống) ngon
+什麼
+人
+喜歡
+呢
+他
+不
+哪
+要
+咖啡|kā fēi|ca phê|cà phê
+烏龍茶|wū lóng chá|ô long trà|trà ô long
+日本|rì běn|nhật bản|Nhật Bản
+美國|měi guó|mỹ quốc|nước Mỹ
+對不起
+哪國|nǎ guó|na quốc|nước nào
+們|men|môn|(đặt sau từ chỉ người: số nhiều)
+老師
+那`,
+g:[{h:'呢: hỏi ngược lại “còn … thì sao?”', b:'Khi vừa nói về mình rồi hỏi lại người kia, chỉ cần tên/đại từ + <span class="zh">呢</span>: <span class="zh">我喝茶，你呢？</span> Tôi uống trà, còn bạn? Câu hỏi có/không thì dùng <span class="zh">嗎</span>: <span class="zh">你喝茶嗎？</span>'},
+   {h:'什麼 + danh từ, 哪 + 國', b:'Từ để hỏi đứng đúng chỗ của câu trả lời, danh từ theo sau: <span class="zh">什麼茶</span> trà gì, <span class="zh">什麼名字</span> tên gì, <span class="zh">哪國人</span> người nước nào. Đã có <span class="zh">什麼</span> hay <span class="zh">哪</span> thì không thêm <span class="zh">嗎</span> ở cuối câu.'},
+   {h:'Người + họ đứng trước danh xưng', b:'Ngược với tiếng Việt: anh Trần = <span class="zh">陳先生</span>, cô Lâm = <span class="zh">林小姐</span>, thầy/cô Trần = <span class="zh">陳老師</span>. <span class="zh">姓</span> chỉ đi với họ, <span class="zh">叫</span> đi với tên hoặc cả họ tên: <span class="zh">我姓陳，叫陳文安</span>.'},
+   {h:'很 + tính từ, không dùng 是', b:'“Trà ngon” là <span class="zh">茶很好喝</span>, không nói 茶是好喝. Phủ định thay <span class="zh">很</span> bằng <span class="zh">不</span>: <span class="zh">咖啡不好喝</span>.'},
+   {h:'們 chỉ dùng cho người', b:'<span class="zh">我們、你們、他們、老師們</span>. Đã có số đếm thì bỏ 們: <span class="zh">三個老師</span>, không nói 三個老師們.'},
+   {h:'Dễ đọc sai trong buổi này', b:'<b>那 nà</b> (thanh 4) là “kia, đó”; <b>哪 nǎ</b> (thanh 3) là “nào”. Sai thanh là sai nghĩa.<br><b>老師 lǎo shī</b>: chữ 老 giữ giọng thấp, không lên như “láo”.<br><b>接 jiē</b>: vần là “iê” (gần “chiê”), không phải “ia” (chia).<br><b>你好, 小姐, 很好</b>: hai thanh 3 đi liền thì chữ đầu đọc thành thanh 2 (ní hǎo, xiáo jiě, hén hǎo).<br><b>這, 哪</b> còn nghe đọc là zhèi, něi. <span class="zh">臺灣</span> và <span class="zh">台灣</span> là một.'}],
+s:`請問，你是林小姐嗎？|qǐng wèn, nǐ shì lín xiǎo jiě ma?|Xin hỏi, chị là cô Lâm phải không?
+是的，我姓林。|shì de, wǒ xìng lín.|Vâng, tôi họ Lâm.
+歡迎你們來台灣！|huān yíng nǐ men lái tái wān!|Chào mừng các bạn đến Đài Loan!
+這是陳先生，他是日本人。|zhè shì chén xiān shēng, tā shì rì běn rén.|Đây là anh Trần, anh ấy là người Nhật.
+他是哪國人？|tā shì nǎ guó rén?|Anh ấy là người nước nào?
+老師來接我們。|lǎo shī lái jiē wǒ men.|Thầy giáo đến đón chúng tôi.
+你要喝什麼？|nǐ yào hē shén me?|Bạn muốn uống gì?
+請喝茶，這是烏龍茶。|qǐng hē chá, zhè shì wū lóng chá.|Mời uống trà, đây là trà ô long.
+烏龍茶很好喝，我很喜歡。|wū lóng chá hěn hǎo hē, wǒ hěn xǐ huān.|Trà ô long rất ngon, tôi rất thích.
+我不喝咖啡，你呢？|wǒ bù hē kā fēi, nǐ ne?|Tôi không uống cà phê, còn bạn?
+那是什麼茶？|nà shì shén me chá?|Kia là trà gì?`}
+];
 // ===== TIỆN ÍCH =====
 const $ = (s, r=document) => r.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1441,6 +1506,13 @@ UNITS.forEach((u, ui) => {
   u.sents = u.s.split('\n').map(l => { const [zh,py,vi] = l.split('|'); return {zh,py,vi}; });
 });
 const UBY = Object.fromEntries(UNITS.map(u => [u.id,u]));
+CLASS.forEach(u => {
+  u.cls = true; u.n = u.no; UBY[u.id] = u;
+  u.words = u.w.split('\n').map(l => { const [zh,py,hv,vi] = l.split('|'); if (BYZH[zh]) return BYZH[zh]; const w = {zh,py,hv,vi,u:u.id}; ALL.push(w); BYZH[zh] = w; return w; });
+  u.sents = u.s.split('\n').map(l => { const [zh,py,vi] = l.split('|'); return {zh,py,vi}; });
+});
+const ALLU = [...CLASS, ...UNITS]; // buổi học ở lớp được ưu tiên trước lộ trình
+const uName = u => (u.cls ? 'Buổi ' : 'Bài ') + u.n;
 const lines = (s, n) => s.trim().split('\n').map(l => l.split('|'));
 
 // ===== TRẠNG THÁI =====
@@ -1477,7 +1549,7 @@ async function pullRemote(){
   syncMode = 'cloud';
   if (snap.exists){
     const d = JSON.parse(JSON.stringify(snap.data() || {}));
-    if ((d.t||0) > (S.t||0)){ S = mergeState(d); try { localStorage.setItem('hpt-state', JSON.stringify(S)); } catch(e){} rebuildMy(); route(); }
+    if ((d.t||0) > (S.t||0)){ S = mergeState(d); try { localStorage.setItem('hpt-state', JSON.stringify(S)); } catch(e){} goalEdit = false; rebuildMy(); route(); }
     else if ((S.t||0) > (d.t||0)) pushRemote();
   } else if (S.t) pushRemote();
 }
@@ -1528,7 +1600,7 @@ function nextLabel(zh, q){
 const learned = () => Object.keys(S.srs).filter(k => S.srs[k].r > 0 || S.srs[k].l > 0);
 const dueList = () => Object.keys(S.srs).filter(k => BYZH[k] && S.srs[k].d <= Date.now());
 const mastered = () => Object.keys(S.srs).filter(k => S.srs[k].i >= 21);
-const newWords = n => ALL.filter(w => !S.srs[w.zh]).slice(0, n);
+const newWords = n => freshWords(n);
 function unitPct(u){ const k = u.words.filter(w => S.srs[w.zh] && S.srs[w.zh].r > 0).length; return Math.round(100 * k / u.words.length); }
 function unitStatus(u){ const s = S.units[u.id]; if (s && s.done) return 'done'; if (unitPct(u) > 0 || (s && s.best != null)) return 'doing'; return 'new'; }
 function estLevel(){
@@ -1650,9 +1722,17 @@ window.addEventListener('hashchange', route);
 
 // ===== TRANG HỌC (LỘ TRÌNH) =====
 function goalDraft(){ if (!goalEdit || !goalEdit.draft) goalEdit = {draft: Object.assign({aim:'song', min:15, lv:'L2', date:''}, S.goal || {})}; return goalEdit.draft; }
+const unitRow = u => {
+      const st = unitStatus(u), p = unitPct(u), best = S.units[u.id] && S.units[u.id].best;
+      return `<a class="unit ${st}" href="#bai-${u.id}">
+        <span class="un">${u.n}</span>
+        <span class="ut"><b>${esc(u.t)}</b><small><span class="han">${esc(u.zh)}</span> · ${u.words.length} từ</small></span>
+        <span class="pill ${st}">${st === 'done' ? 'Xong' + (best != null ? ' · ' + best + '%' : '') : st === 'doing' ? p + '%' : 'Mới'}</span>
+      </a>`;
+    };
 function renderHome(){
   const L = learned().length, D = dueList().length, done = UNITS.filter(u => unitStatus(u) === 'done').length;
-  const next = UNITS.find(u => unitStatus(u) !== 'done') || UNITS[0];
+  const next = ALLU.find(u => unitStatus(u) !== 'done') || UNITS[0];
   const lv = estLevel();
   let h = todayHTML() + `<section class="card hero">
     <div class="seal" aria-hidden="true">${lv ? lv : '入'}</div>
@@ -1668,9 +1748,12 @@ function renderHome(){
     <div class="stat"><b>${mastered().length}</b><span>từ đã thuộc</span></div>
   </div>
   <div class="row2">
-    <button class="btn primary" data-act="open" data-h="bai-${next.id}">Tiếp tục: Bài ${next.n} · ${esc(next.t)}</button>
+    <button class="btn primary" data-act="open" data-h="bai-${next.id}">Tiếp tục: ${uName(next)} · ${esc(next.t)}</button>
     ${D ? `<button class="btn" data-act="open" data-h="on-tap">Ôn ${D} thẻ</button>` : ''}
   </div>
+  <h2 class="sec"><span class="num">課</span> Theo buổi học ở lớp</h2>
+  <p class="lead">Từ vựng đúng theo giáo trình <span class="zh">當代中文課程 1</span>, ưu tiên học trước lộ trình bên dưới.</p>
+  <div class="units">${CLASS.map(unitRow).join('')}</div>
   <h2 class="sec"><span class="num">0</span> Nền tảng phát âm</h2>
   <p class="lead">Học trước khi vào bài 1. Người Đài Loan dùng Chú âm (ㄅㄆㄇ) thay cho pinyin; app hiển thị cả hai.</p>
   <div class="tiles">
@@ -1683,14 +1766,7 @@ function renderHome(){
     const us = UNITS.filter(u => u.lv === L.id);
     h += `<h2 class="sec"><span class="num">${li+1}</span> ${esc(L.name)}</h2>
     <p class="lead">${esc(L.desc)} <span class="muted">Mục tiêu ${esc(L.tocfl)}: khoảng ${L.vocab.toLocaleString('vi-VN')} từ.</span></p>
-    <div class="units">` + us.map(u => {
-      const st = unitStatus(u), p = unitPct(u), best = S.units[u.id] && S.units[u.id].best;
-      return `<a class="unit ${st}" href="#bai-${u.id}">
-        <span class="un">${u.n}</span>
-        <span class="ut"><b>${esc(u.t)}</b><small><span class="han">${esc(u.zh)}</span> · ${u.words.length} từ</small></span>
-        <span class="pill ${st}">${st === 'done' ? 'Xong' + (best != null ? ' · ' + best + '%' : '') : st === 'doing' ? p + '%' : 'Mới'}</span>
-      </a>`;
-    }).join('') + `</div>`;
+    <div class="units">` + us.map(unitRow).join('') + `</div>`;
   });
   h += `<p class="foot">App có ${ALL.length} từ cốt lõi theo chủ đề sống ở Đài Loan. Để lên B1–B2, mỗi ngày ôn thẻ, luyện nói với Gia sư AI và đọc thêm tin tức, truyện bằng chữ phồn thể.</p>`;
   view.innerHTML = h;
@@ -1721,7 +1797,7 @@ function renderUnit(u){
   else if (unitTab === 'np') body = u.g.map(g => `<div class="card gram"><h3>${esc(g.h)}</h3><p>${g.b}</p></div>`).join('');
   else body = u.sents.map(sentRow).join('');
   view.innerHTML = `
-  <div class="ubar"><a class="ic" href="#hoc" aria-label="Về lộ trình">${ICON.back}</a><span class="muted">Bài ${u.n} · ${u.lv}</span></div>
+  <div class="ubar"><a class="ic" href="#hoc" aria-label="Về lộ trình">${ICON.back}</a><span class="muted">${uName(u)} · ${u.lv}</span></div>
   <header class="uhead">
     <div class="han uzh">${esc(u.zh)}</div>
     <h1>${esc(u.t)}</h1>
@@ -1754,7 +1830,7 @@ function wordSheet(zh){
     <dl class="kv">
       <dt>Hán Việt</dt><dd class="hvbig">${esc(w.hv)}</dd>
       <dt>Nghĩa</dt><dd>${esc(w.vi)}</dd>
-      <dt>${u.id === 'my' ? 'Nguồn' : 'Bài'}</dt><dd>${u.id === 'my' ? 'Từ của tôi' : 'Bài ' + u.n + ' · ' + esc(u.t)}</dd>
+      <dt>Nguồn</dt><dd>${u.id === 'my' ? 'Từ của tôi' : uName(u) + ' · ' + esc(u.t)}</dd>
       <dt>Ôn tập</dt><dd>${c ? (c.r > 0 ? 'Ôn lại sau ' + (c.d > Date.now() ? Math.max(1, Math.round((c.d-Date.now())/DAY)) + ' ngày' : 'hôm nay') : 'Đang học') : 'Chưa học'}</dd>
     </dl>
     ${w.ex && w.ex.zh ? `<div class="ex"><span class="han">${esc(w.ex.zh)}</span>${spk(w.ex.zh)}<div class="py">${esc(w.ex.py || '')}</div><div>${esc(w.ex.vi || '')}</div></div>` : ''}
@@ -1834,7 +1910,7 @@ function renderReview(){
   <div class="stack">
     ${D.length ? `<button class="btn primary wide" data-act="review">Ôn ${Math.min(D.length, 50)} thẻ đến hạn</button>`
       : `<div class="card calm"><b>Không có thẻ đến hạn.</b><span class="muted">${soon ? soon + ' thẻ sẽ đến hạn trong 24 giờ tới.' : 'Học thêm từ mới để có thẻ ôn.'}</span></div>`}
-    ${N.length ? `<button class="btn wide" data-act="learnnew">Học ${N.length} từ mới tiếp theo (Bài ${UBY[N[0].u].n})</button>` : ''}
+    ${N.length ? `<button class="btn wide" data-act="learnnew">Học ${N.length} từ mới tiếp theo (${uName(freshUnit())})</button>` : ''}
     ${L.length >= 4 ? `<button class="btn wide" data-act="cram">Ôn tự do 20 từ ngẫu nhiên đã học</button>` : ''}
   </div>`;
 }
@@ -1854,6 +1930,7 @@ function renderPractice(){
   <div class="chips">
     <button class="chip ${pSrc==='learned'?'on':''}" data-act="psrc" data-v="learned">Từ đã học (${L.length})</button>
     ${LEVELS.map(l => `<button class="chip ${pSrc===l.id?'on':''}" data-act="psrc" data-v="${l.id}">${l.id}</button>`).join('')}
+    ${CLASS.map(c => `<button class="chip ${pSrc===c.id?'on':''}" data-act="psrc" data-v="${c.id}">${uName(c)} ở lớp</button>`).join('')}
     <button class="chip ${pSrc==='all'?'on':''}" data-act="psrc" data-v="all">Tất cả</button>
     ${MY.words.length ? `<button class="chip ${pSrc==='my'?'on':''}" data-act="psrc" data-v="my">Từ của tôi (${MY.words.length})</button>` : ''}
   </div>
@@ -1875,8 +1952,8 @@ function poolFor(src){
 }
 function sentPoolFor(src){
   let us;
-  if (src === 'learned'){ us = UNITS.filter(u => unitStatus(u) !== 'new'); if (!us.length) us = UNITS.filter(u => u.lv === 'A1'); }
-  else if (src === 'all') us = UNITS;
+  if (src === 'learned'){ us = ALLU.filter(u => unitStatus(u) !== 'new'); if (!us.length) us = UNITS.filter(u => u.lv === 'A1'); }
+  else if (src === 'all') us = ALLU;
   else if (UBY[src]) us = [UBY[src]];
   else us = UNITS.filter(u => u.lv === src);
   return us.flatMap(u => u.sents);
@@ -1944,7 +2021,7 @@ function startQuiz(src, type, opts={}){
   const words = shuffle(pool);
   const toneWords = shuffle(pool.filter(w => [...w.zh].length === 1 && sylTone(w.py) < 5));
   const N = (type === 'order' || type === 'trans') ? Math.min(10, sents.length) : 10;
-  const allVi = [...new Set(UNITS.flatMap(u => u.sents).flatMap(x => viToks(x.vi)))];
+  const allVi = [...new Set(ALLU.flatMap(u => u.sents).flatMap(x => viToks(x.vi)))];
   if (!N){ toast('Chưa có câu để luyện.'); return; }
   for (let i = 0; i < N; i++){
     let t = types[i % types.length];
@@ -2225,6 +2302,7 @@ function renderWriteHome(){
   const src = `<div class="chips">
     <button class="chip ${wSrc==='learned'?'on':''}" data-act="wsrc" data-v="learned">Từ đã học (${learned().length})</button>
     ${LEVELS.map(l => `<button class="chip ${wSrc===l.id?'on':''}" data-act="wsrc" data-v="${l.id}">${l.id}</button>`).join('')}
+    ${CLASS.map(c => `<button class="chip ${wSrc===c.id?'on':''}" data-act="wsrc" data-v="${c.id}">${uName(c)} ở lớp</button>`).join('')}
     <button class="chip ${wSrc==='all'?'on':''}" data-act="wsrc" data-v="all">Tất cả</button>${MY.words.length ? `<button class="chip ${wSrc==='my'?'on':''}" data-act="wsrc" data-v="my">Từ của tôi</button>` : ''}</div>`;
   let body;
   if (wTab === 'tay'){
@@ -2513,7 +2591,7 @@ function draftHTML(d, i){
     <div class="zy">${esc(zy)}</div>
     ${d.ex && d.ex.zh ? `<div class="ex"><span class="han">${esc(d.ex.zh)}</span>${spk(d.ex.zh)}<div class="py">${esc(d.ex.py || '')}</div><div>${esc(d.ex.vi || '')}</div></div>` : ''}
     ${d.note ? `<p class="muted small">${esc(d.note)}</p>` : ''}
-    ${known ? `<p class="small hvok">Từ này đã có trong Bài ${UBY[BYZH[d.zh].u].n}; lưu sẽ đưa nó vào thẻ ôn.</p>` : ''}
+    ${known ? `<p class="small hvok">Từ này đã có trong ${uName(UBY[BYZH[d.zh].u])}; lưu sẽ đưa nó vào thẻ ôn.</p>` : ''}
   </div>`;
 }
 function wordCard(w, saveAct, i){
@@ -2616,7 +2694,7 @@ function pronTones(item){
 }
 function pronPool(){
   const learnedW = learned().map(k => BYZH[k]).filter(Boolean);
-  const u = UNITS.find(x => unitStatus(x) !== 'done') || UNITS[0];
+  const u = ALLU.find(x => unitStatus(x) !== 'done') || UNITS[0];
   if (pr.mode === 'word'){
     const base = pr.src && UBY[pr.src] ? UBY[pr.src].words : [...u.words, ...learnedW];
     return base.filter(w => [...w.zh].length <= 4);
@@ -2842,41 +2920,44 @@ function goalPace(){
   return out;
 }
 function freshWords(n){
-  const out = [];
-  for (const u of UNITS){ if (unitStatus(u) === 'done' && !u.words.some(w => !S.srs[w.zh])) continue; for (const w of u.words){ if (!S.srs[w.zh]) out.push(w); if (out.length >= n) return out; } }
+  const out = [], seen = new Set();
+  for (const u of ALLU) for (const w of u.words){ if (S.srs[w.zh] || seen.has(w.zh)) continue; seen.add(w.zh); out.push(w); if (out.length >= n) return out; }
   return out;
 }
+const freshUnit = () => ALLU.find(u => u.words.some(w => !S.srs[w.zh]));
 function todayPlan(){
   ensureDay();
   const g = S.goal || {aim:'song', min:15}, M = g.min || 15, aim = g.aim || 'song';
   const pace = goalPace();
   const due = dueList().length;
-  const u = UNITS.find(x => unitStatus(x) !== 'done') || UNITS[UNITS.length - 1];
+  const u = ALLU.find(x => unitStatus(x) !== 'done') || UNITS[UNITS.length - 1];
+  const clsTest = u.cls && !u.words.some(w => !S.srs[w.zh]);
   const mA = Math.max(3, Math.round(M * 0.33)), mB = Math.max(4, Math.round(M * 0.4)), mC = Math.max(3, M - mA - mB);
   const steps = [];
   steps.push(due ? {k:'a', t:`Ôn ${Math.min(due, 60)} thẻ đến hạn`, d:'Làm trước tiên để không quên từ đã học', m:mA, run:'review'}
                  : {k:'a', t:'Ôn thẻ', d:'Hôm nay không có thẻ đến hạn', m:0, auto:true});
   const phon = !learned().length && (S.phon || 0) < 2;
-  const fresh = freshWords(pace.n);
+  const fresh = freshWords(pace.n), fu = freshUnit();
   if (phon) steps.push({k:'b', t:'Nền tảng: luyện nghe 4 thanh điệu', d:'Làm 2 lượt nhận diện thanh trước khi vào Bài 1', m:mB, run:'tone'});
-  else if (fresh.length && !(due > 60)) steps.push({k:'b', t:`Học ${fresh.length} từ mới · Bài ${UBY[fresh[0].u].n}`, d:`${UBY[fresh[0].u].t}${aim === 'tocfl' && pace.per ? ' · theo tiến độ thi' : ''}`, m:mB, run:'learn'});
+  else if (clsTest) steps.push({k:'b', t:`Kiểm tra ${uName(u)} · ${u.t}`, d:'Đã học hết từ của buổi này, đạt 80% để hoàn thành', m:mB, run:'test', u:u.id});
+  else if (fresh.length && !(due > 60)) steps.push({k:'b', t:`Học ${fresh.length} từ mới · ${uName(fu)}`, d:`${fu.t}${aim === 'tocfl' && pace.per ? ' · theo tiến độ thi' : ''}`, m:mB, run:'learn'});
   else if (due > 60) steps.push({k:'b', t:'Tạm dừng từ mới hôm nay', d:'Thẻ đến hạn đang nhiều, ôn hết trước đã', m:0, auto:true});
-  else if (!(S.units[u.id] && S.units[u.id].done)) steps.push({k:'b', t:`Kiểm tra Bài ${u.n} · ${u.t}`, d:'Đạt 80% để hoàn thành bài', m:mB, run:'test', u:u.id});
+  else if (!(S.units[u.id] && S.units[u.id].done)) steps.push({k:'b', t:`Kiểm tra ${uName(u)} · ${u.t}`, d:'Đạt 80% để hoàn thành bài', m:mB, run:'test', u:u.id});
   else steps.push({k:'b', t:'Ôn từ của tôi', d:'Đã xong mọi bài, ôn từ bạn tự lưu', m:mB, run:'my'});
   // các học phần nối tiếp, chưa có bài kiểm tra chính thì vẫn có bài đang học
-  const cu = (fresh[0] && UBY[fresh[0].u]) || u;
+  const cu = u.cls ? u : (fu || u);
   const A = {
-    order:{t:`Sắp xếp câu · Bài ${cu.n}`, d:'Luyện trật tự từ, khác tiếng Việt nhiều nhất', run:'order'},
-    hand:{t:`Viết tay · Bài ${cu.n}`, d:'Viết 10 chữ trên ô 田字格', run:'hand'},
-    trans:{t:`Dịch câu · Bài ${cu.n}`, d:'Đọc câu tiếng Trung, ghép bản dịch tiếng Việt', run:'trans'},
+    order:{t:`Sắp xếp câu · ${uName(cu)}`, d:'Luyện trật tự từ, khác tiếng Việt nhiều nhất', run:'order'},
+    hand:{t:`Viết tay · ${uName(cu)}`, d:'Viết 10 chữ trên ô 田字格', run:'hand'},
+    trans:{t:`Dịch câu · ${uName(cu)}`, d:'Đọc câu tiếng Trung, ghép bản dịch tiếng Việt', run:'trans'},
     pron:{t:'Luyện phát âm', d:'Ghi âm, so đường cao độ với thanh chuẩn', run:'pron'},
     tutor:{t:'Nhập vai với Gia sư AI', d:'Một tình huống thật ở Đài Loan', run:'tutor'},
     ask:{t:'Hỏi gia sư một điểm ngữ pháp', d:'Hỏi về câu, chữ bạn gặp trong bài hoặc trên lớp', run:'ask'},
     photo:{t:'Chụp một thứ quanh bạn', d:'Menu, biển báo, thông báo: app giải thích, bạn lưu từ', run:'photo'},
-    listen:{t:`Nghe hiểu · Bài ${cu.n}`, d:'Nghe rồi chọn chữ đúng', run:'listen'},
-    sentw:{t:`Viết câu · Bài ${cu.n}`, d:'Gõ lại câu bằng chữ phồn thể', run:'sentw'},
+    listen:{t:`Nghe hiểu · ${uName(cu)}`, d:'Nghe rồi chọn chữ đúng', run:'listen'},
+    sentw:{t:`Viết câu · ${uName(cu)}`, d:'Gõ lại câu bằng chữ phồn thể', run:'sentw'},
     retest:{t:'Làm lại bài kiểm tra cũ', d:'Ôn một bài đã xong như đề thi', run:'retest'},
-    pinyin:{t:`Phiên âm & thanh · Bài ${cu.n}`, d:'Chọn pinyin đúng cho chữ', run:'pinyin'}
+    pinyin:{t:`Phiên âm & thanh · ${uName(cu)}`, d:'Chọn pinyin đúng cho chữ', run:'pinyin'}
   };
   const ROT = {
     song:  ['tutor','pron','trans','order','pron','photo','tutor'],
@@ -2942,13 +3023,13 @@ function runToday(i){
     case 'review': startCards(shuffle(dueList()).slice(0,60).map(k => BYZH[k]), reviewMode, 'Ôn thẻ đến hạn'); tag(); break;
     case 'tone': startQuiz('all', 'tone', {title:'Thanh điệu'}); tag(); break;
     case 'learn': startCards(s.fresh, 'han', 'Từ mới hôm nay'); tag(); break;
-    case 'test': startQuiz(u.id, 'mix', {title:'Kiểm tra bài ' + u.n, unit:u.id}); tag(); break;
+    case 'test': startQuiz(u.id, 'mix', {title:'Kiểm tra ' + uName(u), unit:u.id}); tag(); break;
     case 'my': startCards(pick(MY.words.length ? MY.words : learnedW(), 15), reviewMode, 'Từ của tôi'); tag(); break;
-    case 'order': startQuiz(u.id, 'order', {title:'Sắp xếp câu · Bài ' + u.n}); tag(); break;
-    case 'trans': startQuiz(u.id, 'trans', {title:'Dịch câu · Bài ' + u.n}); tag(); break;
+    case 'order': startQuiz(u.id, 'order', {title:'Sắp xếp câu · ' + uName(u)}); tag(); break;
+    case 'trans': startQuiz(u.id, 'trans', {title:'Dịch câu · ' + uName(u)}); tag(); break;
     case 'listen': startQuiz(learnedW().length >= 8 ? 'learned' : u.id, 'listen', {title:'Nghe hiểu'}); tag(); break;
     case 'pinyin': startQuiz(u.id, 'pinyin', {title:'Phiên âm & thanh'}); tag(); break;
-    case 'retest': { const dn = UNITS.filter(x => S.units[x.id] && S.units[x.id].done); const o = dn.sort((a,b) => ((S.units[a.id].t||0) - (S.units[b.id].t||0)))[0] || u; startQuiz(o.id, 'mix', {title:'Ôn kiểm tra bài ' + o.n}); tag(); break; }
+    case 'retest': { const dn = UNITS.filter(x => S.units[x.id] && S.units[x.id].done); const o = dn.sort((a,b) => ((S.units[a.id].t||0) - (S.units[b.id].t||0)))[0] || u; startQuiz(o.id, 'mix', {title:'Ôn kiểm tra ' + uName(o)}); tag(); break; }
     case 'hand': startHand(u.id, S.set.wmode || 'trace'); tag(); break;
     case 'sentw': startSentW(u.id, 'dich'); tag(); break;
     case 'pron': pendingTag = {k:s.k, kind:'pron'}; pr.src = u ? u.id : null; pr.mode = 'word'; pr.item = null; go('phat-am'); break;
@@ -2968,9 +3049,9 @@ const ACT = {
   open: el => go(el.dataset.h),
   word: el => wordSheet(el.dataset.zh),
   utab: el => { unitTab = el.dataset.v; route(); },
-  learn: el => { const u = UBY[el.dataset.u]; startCards(u.words, 'han', 'Bài ' + u.n + ' · Học thẻ'); },
-  utest: el => { const u = UBY[el.dataset.u]; startQuiz(u.id, 'mix', {title:'Kiểm tra bài ' + u.n, unit:u.id}); },
-  uorder: el => { const u = UBY[el.dataset.u]; startQuiz(u.id, 'order', {title:'Sắp xếp câu · Bài ' + u.n}); },
+  learn: el => { const u = UBY[el.dataset.u]; const nw = u.words.filter(w => !S.srs[w.zh]); startCards(u.cls && nw.length ? nw.slice(0,12) : u.words, 'han', uName(u) + ' · Học thẻ'); },
+  utest: el => { const u = UBY[el.dataset.u]; startQuiz(u.id, 'mix', {title:'Kiểm tra ' + uName(u), unit:u.id}); },
+  uorder: el => { const u = UBY[el.dataset.u]; startQuiz(u.id, 'order', {title:'Sắp xếp câu · ' + uName(u)}); },
   flip: () => flipCard(),
   rate: el => rateCard(+el.dataset.q),
   back: () => { const b = session && session.back; session = null; if (b && b !== location.hash) location.hash = b; else route(); },
@@ -3014,7 +3095,7 @@ const ACT = {
   snext: () => { const s = session; s.i++; s.checked = false; s.input = ''; s.hint = false; s.ai = null; s.played = false; renderSentW(); },
   sagain: () => { const back = session.back; startSentW(wSrc, sMode); if (session) session.back = back; },
   seghint: el => { const q = session && session.qs && session.qs[session.i]; if (!q) return; q.hint = el.dataset.w; say(el.dataset.w); renderQuiz(); },
-  utrans: el => { const u = UBY[el.dataset.u]; startQuiz(u.id, 'trans', {title:'Dịch câu · Bài ' + u.n}); },
+  utrans: el => { const u = UBY[el.dataset.u]; startQuiz(u.id, 'trans', {title:'Dịch câu · ' + uName(u)}); },
   today: el => runToday(+el.dataset.i),
   goaledit: () => { goalEdit = {draft: Object.assign({aim:'song', min:15, lv:'L2', date:''}, S.goal || {})}; renderHome(); },
   goalcancel: () => { goalEdit = false; renderHome(); },

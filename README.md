@@ -4,6 +4,7 @@ App học tiếng Trung phồn thể (chuẩn Đài Loan) cho người Việt, t
 
 ## Tính năng
 
+- Từ vựng theo buổi học ở lớp (當代中文課程 1): hiện có Buổi 1
 - 24 bài theo chủ đề sống ở Đài Loan (A1 → B2): từ vựng, ngữ pháp, mẫu câu
 - Hiển thị pinyin, chú âm (ㄅㄆㄇ) và âm Hán Việt, tô màu theo thanh điệu
 - Thẻ ghi nhớ với lặp lại ngắt quãng (SRS)
