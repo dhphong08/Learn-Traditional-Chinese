@@ -97,6 +97,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .stat.warn b{color:var(--seal)}
 
 .sec{font-size:1.1rem;display:flex;align-items:center;gap:10px;margin-top:10px}
+.sec.first{margin-top:0}
 .sec.small{font-size:.95rem;margin-top:4px;color:var(--muted);font-weight:600}
 .sec .num{font-family:var(--han);width:28px;height:28px;border-radius:50%;border:1.5px solid var(--seal);color:var(--seal);display:grid;place-items:center;font-size:.9rem;flex:none}
 .lead{margin:-4px 0 0;color:var(--ink);max-width:65ch}
@@ -1726,7 +1727,7 @@ const unitRow = u => {
       const st = unitStatus(u), p = unitPct(u), best = S.units[u.id] && S.units[u.id].best;
       return `<a class="unit ${st}" href="#bai-${u.id}">
         <span class="un">${u.n}</span>
-        <span class="ut"><b>${esc(u.t)}</b><small><span class="han">${esc(u.zh)}</span> · ${u.words.length} từ</small></span>
+        <span class="ut"><b>${u.cls ? uName(u) + ' · ' : ''}${esc(u.t)}</b><small><span class="han">${esc(u.zh)}</span> · ${u.words.length} từ</small></span>
         <span class="pill ${st}">${st === 'done' ? 'Xong' + (best != null ? ' · ' + best + '%' : '') : st === 'doing' ? p + '%' : 'Mới'}</span>
       </a>`;
     };
@@ -1734,7 +1735,8 @@ function renderHome(){
   const L = learned().length, D = dueList().length, done = UNITS.filter(u => unitStatus(u) === 'done').length;
   const next = ALLU.find(u => unitStatus(u) !== 'done') || UNITS[0];
   const lv = estLevel();
-  let h = todayHTML() + `<section class="card hero">
+  let h = `<h2 class="sec first"><span class="num">課</span> Học trên lớp</h2>
+  <div class="units">${CLASS.map(unitRow).join('')}</div>` + todayHTML() + `<section class="card hero">
     <div class="seal" aria-hidden="true">${lv ? lv : '入'}</div>
     <div class="hero-txt">
       <div class="eyebrow">${lv ? 'Đã vững trình độ ' + lv : 'Bạn đang ở chặng đầu'}</div>
@@ -1751,9 +1753,6 @@ function renderHome(){
     <button class="btn primary" data-act="open" data-h="bai-${next.id}">Tiếp tục: ${uName(next)} · ${esc(next.t)}</button>
     ${D ? `<button class="btn" data-act="open" data-h="on-tap">Ôn ${D} thẻ</button>` : ''}
   </div>
-  <h2 class="sec"><span class="num">課</span> Theo buổi học ở lớp</h2>
-  <p class="lead">Từ vựng đúng theo giáo trình <span class="zh">當代中文課程 1</span>, ưu tiên học trước lộ trình bên dưới.</p>
-  <div class="units">${CLASS.map(unitRow).join('')}</div>
   <h2 class="sec"><span class="num">0</span> Nền tảng phát âm</h2>
   <p class="lead">Học trước khi vào bài 1. Người Đài Loan dùng Chú âm (ㄅㄆㄇ) thay cho pinyin; app hiển thị cả hai.</p>
   <div class="tiles">
